@@ -221,7 +221,8 @@
           "bestTime": "any",
           "rating": 4.7
         }
-      ]
+      ],
+      "region": "india"
     },
     {
       "id": "manali",
@@ -401,7 +402,8 @@
           "bestTime": "any",
           "rating": 4.6
         }
-      ]
+      ],
+      "region": "india"
     },
     {
       "id": "jaipur",
@@ -568,7 +570,8 @@
           "bestTime": "any",
           "rating": 4.6
         }
-      ]
+      ],
+      "region": "india"
     },
     {
       "id": "goa",
@@ -721,7 +724,8 @@
           "bestTime": "any",
           "rating": 4.8
         }
-      ]
+      ],
+      "region": "india"
     },
     {
       "id": "kerala",
@@ -847,7 +851,8 @@
           "bestTime": "any",
           "rating": 4.9
         }
-      ]
+      ],
+      "region": "india"
     },
     {
       "id": "ladakh",
@@ -986,7 +991,8 @@
           "bestTime": "any",
           "rating": 4.7
         }
-      ]
+      ],
+      "region": "india"
     },
     {
       "id": "varanasi",
@@ -1110,6 +1116,861 @@
           "indoor": true,
           "bestTime": "any",
           "rating": 4.6
+        }
+      ],
+      "region": "india"
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "state": "Île-de-France",
+      "country": "France",
+      "region": "international",
+      "tagline": "Lights, Art & Cafés",
+      "code": "CDG",
+      "categories": [
+        "cities",
+        "historical"
+      ],
+      "moods": [
+        "royal",
+        "foodie",
+        "hidden-gems"
+      ],
+      "image": "images/dest-paris.png",
+      "accentColor": "#A9DDF2",
+      "description": "Iconic iron spires, riverside bookstalls, world-class art galleries, sunlit boulevards, and warm flaky croissants.",
+      "bestSeason": "Apr – Jun, Sep – Oct",
+      "idealDays": 4,
+      "avgDailyBudget": 18000,
+      "rating": 4.9,
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "hotelAnchor": {
+        "name": "Marais Courtyard Hotel",
+        "area": "Le Marais",
+        "lat": 48.8576,
+        "lng": 2.3586
+      },
+      "transportTips": [
+        "Get a Navigo Easy metro card for fast rides across zones.",
+        "Book Louvre & Eiffel Tower time slots online ahead of travel.",
+        "Walk along the Seine between Notre-Dame and the Eiffel Tower at dusk."
+      ],
+      "attractions": [
+        {
+          "id": "par-1",
+          "name": "Eiffel Tower & Trocadéro Lawn",
+          "area": "Champ de Mars",
+          "category": "sightseeing",
+          "description": "Sweep up over Paris rooftops and catch the sparkling light show on the hour.",
+          "durationMinutes": 120,
+          "costPerPerson": 2800,
+          "lat": 48.8584,
+          "lng": 2.2945,
+          "indoor": false,
+          "bestTime": "evening",
+          "rating": 4.9
+        },
+        {
+          "id": "par-2",
+          "name": "Louvre Museum Highlights",
+          "area": "1st Arrondissement",
+          "category": "culture",
+          "description": "Wander grand marble halls featuring the Mona Lisa and Winged Victory.",
+          "durationMinutes": 180,
+          "costPerPerson": 2100,
+          "lat": 48.8606,
+          "lng": 2.3376,
+          "indoor": true,
+          "bestTime": "morning",
+          "rating": 4.9
+        },
+        {
+          "id": "par-3",
+          "name": "Seine River Sunset Cruise",
+          "area": "Port de la Bourdonnais",
+          "category": "relaxation",
+          "description": "Glide under golden stone bridges past Notre-Dame and Musée d’Orsay.",
+          "durationMinutes": 75,
+          "costPerPerson": 1600,
+          "lat": 48.8604,
+          "lng": 2.2923,
+          "indoor": false,
+          "bestTime": "evening",
+          "rating": 4.8
+        },
+        {
+          "id": "par-4",
+          "name": "Montmartre & Sacré-Cœur Walk",
+          "area": "Montmartre",
+          "category": "culture",
+          "description": "Cobblestone artist squares, pastel cafés, and panoramic hilltop views.",
+          "durationMinutes": 120,
+          "costPerPerson": 400,
+          "lat": 48.8867,
+          "lng": 2.3431,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.8
+        },
+        {
+          "id": "par-5",
+          "name": "Le Marais Bistro & Patisserie Hop",
+          "area": "Le Marais",
+          "category": "food",
+          "description": "Taste warm macarons, onion soup, and espresso on a charming terrace.",
+          "durationMinutes": 90,
+          "costPerPerson": 2200,
+          "lat": 48.8565,
+          "lng": 2.3621,
+          "indoor": true,
+          "bestTime": "afternoon",
+          "rating": 4.8
+        },
+        {
+          "id": "par-6",
+          "name": "Luxembourg Gardens Stroll",
+          "area": "Left Bank",
+          "category": "nature",
+          "description": "Relax beside chestnut promenades, sailboats, and classical fountains.",
+          "durationMinutes": 75,
+          "costPerPerson": 0,
+          "lat": 48.8462,
+          "lng": 2.3371,
+          "indoor": false,
+          "bestTime": "afternoon",
+          "rating": 4.7
+        }
+      ],
+      "backupPool": [
+        {
+          "id": "par-b1",
+          "name": "Musée d’Orsay Impressionists",
+          "area": "Left Bank",
+          "category": "culture",
+          "description": "Sunlit converted railway station showcasing Monet and Van Gogh indoors.",
+          "durationMinutes": 120,
+          "costPerPerson": 1500,
+          "lat": 48.86,
+          "lng": 2.3266,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        },
+        {
+          "id": "par-b2",
+          "name": "Galeries Lafayette Dome & Café",
+          "area": "Opéra",
+          "category": "shopping",
+          "description": "Sheltered stained-glass cupola with pastry counters and fashion floors.",
+          "durationMinutes": 90,
+          "costPerPerson": 800,
+          "lat": 48.8738,
+          "lng": 2.332,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.7
+        },
+        {
+          "id": "par-b3",
+          "name": "Sainte-Chapelle Stained Glass",
+          "area": "Île de la Cité",
+          "category": "culture",
+          "description": "Jewel-box Gothic chapel glowing with towering cobalt and coral windows.",
+          "durationMinutes": 60,
+          "costPerPerson": 1200,
+          "lat": 48.8554,
+          "lng": 2.345,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        }
+      ]
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "state": "Kanto",
+      "country": "Japan",
+      "region": "international",
+      "tagline": "Lanterns, Ramen & Neon",
+      "code": "HND",
+      "categories": [
+        "cities",
+        "spiritual"
+      ],
+      "moods": [
+        "foodie",
+        "adventure",
+        "hidden-gems"
+      ],
+      "image": "images/dest-tokyo.png",
+      "accentColor": "#FF927D",
+      "description": "Peaceful cedar shrines beside glittering crossings, steaming late-night ramen bars, sakura parks, and effortless bullet trains.",
+      "bestSeason": "Mar – May, Oct – Nov",
+      "idealDays": 4,
+      "avgDailyBudget": 16500,
+      "rating": 4.9,
+      "lat": 35.6762,
+      "lng": 139.6503,
+      "hotelAnchor": {
+        "name": "Shinjuku Cedar Inn",
+        "area": "Shinjuku",
+        "lat": 35.6912,
+        "lng": 139.7034
+      },
+      "transportTips": [
+        "Load a digital Suica/Pasmo card for seamless metro and convenience store taps.",
+        "Group West Tokyo (Shibuya/Harajuku) and East Tokyo (Asakusa/Ueno) on separate days.",
+        "Carry a small coin pouch for temple offerings and capsule machines."
+      ],
+      "attractions": [
+        {
+          "id": "tyo-1",
+          "name": "Senso-ji Temple & Nakamise Lane",
+          "area": "Asakusa",
+          "category": "culture",
+          "description": "Red paper lanterns, incense courtyards, and warm matcha sweets.",
+          "durationMinutes": 90,
+          "costPerPerson": 400,
+          "lat": 35.7148,
+          "lng": 139.7967,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.9
+        },
+        {
+          "id": "tyo-2",
+          "name": "Shibuya Crossing & Sky Deck",
+          "area": "Shibuya",
+          "category": "sightseeing",
+          "description": "Watch the iconic scramble intersection and sweep across Mount Fuji silhouettes.",
+          "durationMinutes": 120,
+          "costPerPerson": 1400,
+          "lat": 35.6595,
+          "lng": 139.7005,
+          "indoor": true,
+          "bestTime": "evening",
+          "rating": 4.9
+        },
+        {
+          "id": "tyo-3",
+          "name": "Tsukiji Outer Market Food Walk",
+          "area": "Chuo",
+          "category": "food",
+          "description": "Sample fresh sushi bites, tamagoyaki, and strawberry daifuku.",
+          "durationMinutes": 90,
+          "costPerPerson": 1800,
+          "lat": 35.6655,
+          "lng": 139.7707,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.8
+        },
+        {
+          "id": "tyo-4",
+          "name": "Meiji Jingu Forest Shrine",
+          "area": "Harajuku",
+          "category": "nature",
+          "description": "Stroll beneath serene towering evergreens right in the city center.",
+          "durationMinutes": 75,
+          "costPerPerson": 0,
+          "lat": 35.6764,
+          "lng": 139.6993,
+          "indoor": false,
+          "bestTime": "afternoon",
+          "rating": 4.8
+        },
+        {
+          "id": "tyo-5",
+          "name": "Shinjuku Ramen & Izakaya Alley",
+          "area": "Shinjuku",
+          "category": "food",
+          "description": "Rich steaming broth and crisp gyoza inside glowing lantern lanes.",
+          "durationMinutes": 90,
+          "costPerPerson": 1500,
+          "lat": 35.6938,
+          "lng": 139.7034,
+          "indoor": true,
+          "bestTime": "evening",
+          "rating": 4.9
+        },
+        {
+          "id": "tyo-6",
+          "name": "Ueno Park & National Museum",
+          "area": "Ueno",
+          "category": "culture",
+          "description": "Leafy pond avenues paired with timeless samurai and woodblock galleries.",
+          "durationMinutes": 120,
+          "costPerPerson": 600,
+          "lat": 35.7188,
+          "lng": 139.7765,
+          "indoor": true,
+          "bestTime": "afternoon",
+          "rating": 4.7
+        }
+      ],
+      "backupPool": [
+        {
+          "id": "tyo-b1",
+          "name": "teamLab Planets Digital Art",
+          "area": "Toyosu",
+          "category": "culture",
+          "description": "Immersive indoor light-and-mirror rooms unforgettable on rainy days.",
+          "durationMinutes": 90,
+          "costPerPerson": 2300,
+          "lat": 35.6491,
+          "lng": 139.7898,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        },
+        {
+          "id": "tyo-b2",
+          "name": "Akihabara Arcades & Retro Shops",
+          "area": "Akihabara",
+          "category": "shopping",
+          "description": "Multi-storey indoor gaming floors, anime art, and cozy themed cafés.",
+          "durationMinutes": 120,
+          "costPerPerson": 900,
+          "lat": 35.6984,
+          "lng": 139.7731,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.7
+        }
+      ]
+    },
+    {
+      "id": "bali",
+      "name": "Bali",
+      "state": "Bali",
+      "country": "Indonesia",
+      "region": "international",
+      "tagline": "Terraces, Temples & Waves",
+      "code": "DPS",
+      "categories": [
+        "beaches",
+        "mountains",
+        "spiritual"
+      ],
+      "moods": [
+        "beach-vibes",
+        "hidden-gems",
+        "mountain-chill"
+      ],
+      "image": "images/dest-bali.svg",
+      "accentColor": "#A9D9C1",
+      "description": "Emerald rice terraces, cliffside sea temples, warm surf breaks, tropical smoothie bowls, and peaceful Balinese hospitality.",
+      "bestSeason": "Apr – Oct",
+      "idealDays": 4,
+      "avgDailyBudget": 8500,
+      "rating": 4.9,
+      "lat": -8.5069,
+      "lng": 115.2625,
+      "hotelAnchor": {
+        "name": "Ubud Canopy Villa",
+        "area": "Ubud",
+        "lat": -8.5095,
+        "lng": 115.265
+      },
+      "transportTips": [
+        "Hire a private day driver for easy temple-hopping across Ubud and Uluwatu.",
+        "Start Tegalalang Rice Terrace by 8 AM for misty golden light and cool air.",
+        "Carry a sarong or borrow one politely at temple entrances."
+      ],
+      "attractions": [
+        {
+          "id": "bal-1",
+          "name": "Tegalalang Rice Terrace Walk",
+          "area": "Ubud",
+          "category": "nature",
+          "description": "Walk sweeping emerald stepped paddies lined with coconut palms.",
+          "durationMinutes": 105,
+          "costPerPerson": 400,
+          "lat": -8.4312,
+          "lng": 115.2793,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.8
+        },
+        {
+          "id": "bal-2",
+          "name": "Uluwatu Cliff Temple Sunset",
+          "area": "Uluwatu",
+          "category": "culture",
+          "description": "Perch above booming turquoise waves for twilight views and Kecak dance.",
+          "durationMinutes": 120,
+          "costPerPerson": 900,
+          "lat": -8.8291,
+          "lng": 115.0849,
+          "indoor": false,
+          "bestTime": "evening",
+          "rating": 4.9
+        },
+        {
+          "id": "bal-3",
+          "name": "Seminyak Beach Club & Smoothie Bowl",
+          "area": "Seminyak",
+          "category": "food",
+          "description": "Breezy oceanfront brunch followed by sunny waves and golden sands.",
+          "durationMinutes": 120,
+          "costPerPerson": 1400,
+          "lat": -8.6913,
+          "lng": 115.1682,
+          "indoor": false,
+          "bestTime": "afternoon",
+          "rating": 4.8
+        },
+        {
+          "id": "bal-4",
+          "name": "Tirta Empul Water Temple",
+          "area": "Tampaksiring",
+          "category": "culture",
+          "description": "Sacred spring-fed stone courtyards nestled in lush highland gardens.",
+          "durationMinutes": 90,
+          "costPerPerson": 500,
+          "lat": -8.4157,
+          "lng": 115.3156,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.8
+        },
+        {
+          "id": "bal-5",
+          "name": "Ubud Art Market & Courtyard Café",
+          "area": "Central Ubud",
+          "category": "shopping",
+          "description": "Browse handwoven rattan bags, batik fabrics, and warm Balinese coffee.",
+          "durationMinutes": 90,
+          "costPerPerson": 600,
+          "lat": -8.5069,
+          "lng": 115.2625,
+          "indoor": true,
+          "bestTime": "afternoon",
+          "rating": 4.6
+        }
+      ],
+      "backupPool": [
+        {
+          "id": "bal-b1",
+          "name": "Balinese Cooking Class & Feast",
+          "area": "Ubud",
+          "category": "food",
+          "description": "Sheltered open-pavilion class crafting satay, sambal, and fragrant curries.",
+          "durationMinutes": 150,
+          "costPerPerson": 1600,
+          "lat": -8.5122,
+          "lng": 115.2681,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        },
+        {
+          "id": "bal-b2",
+          "name": "Traditional Balinese Spa Hour",
+          "area": "Ubud",
+          "category": "relaxation",
+          "description": "Cozy indoor herbal massage and warm flower bath during tropical showers.",
+          "durationMinutes": 90,
+          "costPerPerson": 1300,
+          "lat": -8.5081,
+          "lng": 115.2602,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        }
+      ]
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai",
+      "state": "Dubai",
+      "country": "UAE",
+      "region": "international",
+      "tagline": "Skylines, Dunes & Sun",
+      "code": "DXB",
+      "categories": [
+        "cities",
+        "beaches"
+      ],
+      "moods": [
+        "adventure",
+        "foodie",
+        "royal"
+      ],
+      "image": "images/dest-dubai.png",
+      "accentColor": "#FFD166",
+      "description": "Record-breaking towers, golden desert sunsets, calm turquoise marinas, historic spice souks, and sparkling evening fountains.",
+      "bestSeason": "Nov – Mar",
+      "idealDays": 4,
+      "avgDailyBudget": 15500,
+      "rating": 4.8,
+      "lat": 25.2048,
+      "lng": 55.2708,
+      "hotelAnchor": {
+        "name": "Marina Glow Suites",
+        "area": "Dubai Marina",
+        "lat": 25.0805,
+        "lng": 55.1403
+      },
+      "transportTips": [
+        "Pick up a Nol Metro card for quick air-conditioned city travel.",
+        "Save outdoor desert & promenade walks for late afternoon golden hour.",
+        "Book Burj Khalifa sunset slots early as they sell out first."
+      ],
+      "attractions": [
+        {
+          "id": "dxb-1",
+          "name": "Burj Khalifa & Fountain Show",
+          "area": "Downtown Dubai",
+          "category": "sightseeing",
+          "description": "Panoramic sky-deck views followed by choreographed evening lake fountains.",
+          "durationMinutes": 120,
+          "costPerPerson": 3600,
+          "lat": 25.1972,
+          "lng": 55.2744,
+          "indoor": true,
+          "bestTime": "evening",
+          "rating": 4.9
+        },
+        {
+          "id": "dxb-2",
+          "name": "Red Dune Desert Safari & Dinner",
+          "area": "Lahbab Desert",
+          "category": "adventure",
+          "description": "Golden sunset dune drive, camel stop, and starlit Arabian BBQ camp.",
+          "durationMinutes": 240,
+          "costPerPerson": 3200,
+          "lat": 24.9964,
+          "lng": 55.5653,
+          "indoor": false,
+          "bestTime": "afternoon",
+          "rating": 4.9
+        },
+        {
+          "id": "dxb-3",
+          "name": "Old Dubai Abra Boat & Spice Souk",
+          "area": "Deira Creek",
+          "category": "culture",
+          "description": "Cross the creek in a wooden boat to browse saffron, lamps, and old lanes.",
+          "durationMinutes": 90,
+          "costPerPerson": 400,
+          "lat": 25.2684,
+          "lng": 55.2974,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.7
+        },
+        {
+          "id": "dxb-4",
+          "name": "Dubai Marina Yacht & Promenade",
+          "area": "Dubai Marina",
+          "category": "relaxation",
+          "description": "Stroll the palm-lined waterfront with Arabic coffee and glowing tower views.",
+          "durationMinutes": 90,
+          "costPerPerson": 1800,
+          "lat": 25.0819,
+          "lng": 55.1415,
+          "indoor": false,
+          "bestTime": "evening",
+          "rating": 4.8
+        },
+        {
+          "id": "dxb-5",
+          "name": "Levantine Brunch & Mezze Table",
+          "area": "JBR",
+          "category": "food",
+          "description": "Warm flatbread, creamy hummus, grilled halloumi, and mint lemonade.",
+          "durationMinutes": 90,
+          "costPerPerson": 1900,
+          "lat": 25.0785,
+          "lng": 55.1342,
+          "indoor": true,
+          "bestTime": "afternoon",
+          "rating": 4.7
+        }
+      ],
+      "backupPool": [
+        {
+          "id": "dxb-b1",
+          "name": "Museum of the Future",
+          "area": "Trade Centre",
+          "category": "culture",
+          "description": "Sculptural indoor exhibit exploring space, nature, and future cities.",
+          "durationMinutes": 120,
+          "costPerPerson": 3300,
+          "lat": 25.2192,
+          "lng": 55.2819,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        },
+        {
+          "id": "dxb-b2",
+          "name": "Dubai Aquarium & Mall Walk",
+          "area": "Downtown Dubai",
+          "category": "sightseeing",
+          "description": "Air-conditioned underwater tunnel and indoor dining avenues.",
+          "durationMinutes": 90,
+          "costPerPerson": 2800,
+          "lat": 25.1975,
+          "lng": 55.2797,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.7
+        }
+      ]
+    },
+    {
+      "id": "santorini",
+      "name": "Santorini",
+      "state": "Cyclades",
+      "country": "Greece",
+      "region": "international",
+      "tagline": "Blue Domes & Aegean Sunsets",
+      "code": "JTR",
+      "categories": [
+        "beaches",
+        "cities"
+      ],
+      "moods": [
+        "beach-vibes",
+        "royal",
+        "hidden-gems"
+      ],
+      "image": "images/dest-santorini.png",
+      "accentColor": "#A9DDF2",
+      "description": "Sun-bleached cliff villages, cobalt church domes, volcanic black-sand coves, bougainvillea alleys, and golden caldera horizons.",
+      "bestSeason": "May – Oct",
+      "idealDays": 3,
+      "avgDailyBudget": 19000,
+      "rating": 4.9,
+      "lat": 36.3932,
+      "lng": 25.4615,
+      "hotelAnchor": {
+        "name": "Aegean Terrace Suites",
+        "area": "Fira Caldera",
+        "lat": 36.4166,
+        "lng": 25.4324
+      },
+      "transportTips": [
+        "Start the Fira-to-Oia ridge walk early before midday sun.",
+        "Local buses connect Fira affordably to Oia, Kamari, and the port.",
+        "Wear grippy sandals for polished marble cliffside steps."
+      ],
+      "attractions": [
+        {
+          "id": "san-1",
+          "name": "Oia Blue Domes & Sunset Point",
+          "area": "Oia",
+          "category": "sightseeing",
+          "description": "Iconic pastel cliff lanes culminating in glowing coral caldera sunsets.",
+          "durationMinutes": 120,
+          "costPerPerson": 0,
+          "lat": 36.4618,
+          "lng": 25.3753,
+          "indoor": false,
+          "bestTime": "evening",
+          "rating": 5.0
+        },
+        {
+          "id": "san-2",
+          "name": "Caldera Catamaran Cruise",
+          "area": "Ammoudi Bay",
+          "category": "relaxation",
+          "description": "Sail past volcanic springs with a fresh Greek lunch on deck.",
+          "durationMinutes": 210,
+          "costPerPerson": 6800,
+          "lat": 36.4601,
+          "lng": 25.3712,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.9
+        },
+        {
+          "id": "san-3",
+          "name": "Fira to Imerovigli Cliff Walk",
+          "area": "Imerovigli",
+          "category": "nature",
+          "description": "Breezy oceanfront trail linking whitewashed arches and viewpoints.",
+          "durationMinutes": 90,
+          "costPerPerson": 0,
+          "lat": 36.4331,
+          "lng": 25.4232,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 4.9
+        },
+        {
+          "id": "san-4",
+          "name": "Seaside Greek Taverna Dinner",
+          "area": "Kamari",
+          "category": "food",
+          "description": "Fresh Greek salad, lemon potatoes, baklava, and sea breeze.",
+          "durationMinutes": 90,
+          "costPerPerson": 2600,
+          "lat": 36.3772,
+          "lng": 25.4831,
+          "indoor": true,
+          "bestTime": "evening",
+          "rating": 4.8
+        }
+      ],
+      "backupPool": [
+        {
+          "id": "san-b1",
+          "name": "Akrotiri Prehistoric Ruins (Covered)",
+          "area": "Akrotiri",
+          "category": "culture",
+          "description": "Sheltered archaeological city preserved in ancient volcanic ash.",
+          "durationMinutes": 90,
+          "costPerPerson": 1200,
+          "lat": 36.3516,
+          "lng": 25.4036,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.8
+        },
+        {
+          "id": "san-b2",
+          "name": "Museum of Prehistoric Thera",
+          "area": "Fira",
+          "category": "culture",
+          "description": "Airy indoor museum displaying vivid bronze-age island frescoes.",
+          "durationMinutes": 60,
+          "costPerPerson": 600,
+          "lat": 36.4165,
+          "lng": 25.4328,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.6
+        }
+      ]
+    },
+    {
+      "id": "swiss-alps",
+      "name": "Swiss Alps",
+      "state": "Interlaken",
+      "country": "Switzerland",
+      "region": "international",
+      "tagline": "Glaciers, Lakes & Trains",
+      "code": "ZRH",
+      "categories": [
+        "mountains"
+      ],
+      "moods": [
+        "mountain-chill",
+        "adventure",
+        "hidden-gems"
+      ],
+      "image": "images/dest-swiss.svg",
+      "accentColor": "#A9D9C1",
+      "description": "Crisp Alpine peaks, turquoise glacial lakes, red panoramic trains, cozy timber villages, and silky hot chocolate.",
+      "bestSeason": "Jun – Sep, Dec – Mar",
+      "idealDays": 4,
+      "avgDailyBudget": 24000,
+      "rating": 5.0,
+      "lat": 46.6863,
+      "lng": 7.8632,
+      "hotelAnchor": {
+        "name": "Alpine Meadow Chalet",
+        "area": "Interlaken West",
+        "lat": 46.6836,
+        "lng": 7.8511
+      },
+      "transportTips": [
+        "A Swiss Travel Pass covers scenic trains, lake boats, and buses seamlessly.",
+        "Check mountain webcams each morning before riding cable cars up.",
+        "Dress in breathable layers—sunny valley floors turn snowy at summit height."
+      ],
+      "attractions": [
+        {
+          "id": "swi-1",
+          "name": "Jungfraujoch Top of Europe Train",
+          "area": "Jungfrau",
+          "category": "adventure",
+          "description": "Panoramic cogwheel train climb to perpetual glacier viewpoints.",
+          "durationMinutes": 240,
+          "costPerPerson": 11500,
+          "lat": 46.5475,
+          "lng": 7.9821,
+          "indoor": true,
+          "bestTime": "morning",
+          "rating": 5.0
+        },
+        {
+          "id": "swi-2",
+          "name": "Lake Brienz Turquoise Cruise",
+          "area": "Brienz",
+          "category": "relaxation",
+          "description": "Glide beneath pine cliffs and mirror-clear waterfalls by steamer.",
+          "durationMinutes": 90,
+          "costPerPerson": 2800,
+          "lat": 46.7279,
+          "lng": 7.9647,
+          "indoor": false,
+          "bestTime": "afternoon",
+          "rating": 4.9
+        },
+        {
+          "id": "swi-3",
+          "name": "Lauterbrunnen Valley Waterfall Walk",
+          "area": "Lauterbrunnen",
+          "category": "nature",
+          "description": "Flat fairytale meadow walk framed by 72 cliffside cascades.",
+          "durationMinutes": 120,
+          "costPerPerson": 0,
+          "lat": 46.5935,
+          "lng": 7.9091,
+          "indoor": false,
+          "bestTime": "morning",
+          "rating": 5.0
+        },
+        {
+          "id": "swi-4",
+          "name": "Alpine Fondue & Chocolate Café",
+          "area": "Interlaken",
+          "category": "food",
+          "description": "Cozy wooden chalet serving melted Swiss cheese fondue and hot cocoa.",
+          "durationMinutes": 90,
+          "costPerPerson": 3600,
+          "lat": 46.6865,
+          "lng": 7.8612,
+          "indoor": true,
+          "bestTime": "evening",
+          "rating": 4.9
+        }
+      ],
+      "backupPool": [
+        {
+          "id": "swi-b1",
+          "name": "Funky Chocolate Workshop",
+          "area": "Interlaken",
+          "category": "food",
+          "description": "Warm hands-on indoor session tempering and decorating Swiss chocolate bars.",
+          "durationMinutes": 75,
+          "costPerPerson": 4500,
+          "lat": 46.6852,
+          "lng": 7.8554,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.9
+        },
+        {
+          "id": "swi-b2",
+          "name": "St. Beatus Caves & Museum",
+          "area": "Lake Thun",
+          "category": "culture",
+          "description": "Sheltered limestone cave walkways with glowing underground waterfalls.",
+          "durationMinutes": 90,
+          "costPerPerson": 1900,
+          "lat": 46.6844,
+          "lng": 7.7824,
+          "indoor": true,
+          "bestTime": "any",
+          "rating": 4.7
         }
       ]
     }

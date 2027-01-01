@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6CBFE0"/>
+      <stop offset="60%" stop-color="#A9DDF2"/>
+      <stop offset="100%" stop-color="#FFF8EC"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A9D9C1"/>
+      <stop offset="100%" stop-color="#4A9D9B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <!-- Warm morning sun -->
+  <circle cx="170" cy="128" r="56" fill="#FFD166"/>
+  <ellipse cx="590" cy="110" rx="74" ry="22" fill="#FFF8EC" opacity="0.92"/>
+  <ellipse cx="635" cy="96" rx="48" ry="24" fill="#FFF8EC" opacity="0.96"/>
+  <!-- Alpine peaks -->
+  <polygon points="0,380 150,180 310,380" fill="#486581"/>
+  <polygon points="150,180 112,232 146,220 172,240 202,222" fill="#FFF8EC"/>
+  <polygon points="190,390 390,118 595,390" fill="#243B53"/>
+  <polygon points="390,118 334,195 376,184 405,212 444,186" fill="#FFF8EC"/>
+  <polygon points="455,390 645,172 800,360 800,390" fill="#486581"/>
+  <polygon points="645,172 595,232 634,218 666,242 695,222" fill="#FFF8EC"/>
+  <!-- Glacial lake -->
+  <rect x="0" y="370" width="800" height="125" fill="url(#lake)"/>
+  <path d="M280 415 Q400 406 520 415" stroke="#FFF8EC" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M120 448 Q260 440 390 448" stroke="#FFF8EC" stroke-width="3" fill="none" opacity="0.45"/>
+  <!-- Stone viaduct + charming coral-red mountain train -->
+  <rect x="0" y="352" width="800" height="22" fill="#FFF8EC" stroke="#243B53" stroke-width="2"/>
+  <g fill="#FFF8EC" stroke="#243B53" stroke-width="2">
+    <path d="M60 374 Q95 344 130 374 L130 415 L155 415 L155 374 Q190 344 225 374 L225 415 L250 415 L250 374 Q285 344 320 374 L320 415 L60 415 Z" opacity="0.9"/>
+  </g>
+  <!-- Red train cars -->
+  <g transform="translate(150 326)">
+    <rect x="0" y="0" width="76" height="26" rx="6" fill="#FF927D" stroke="#243B53" stroke-width="2.5"/>
+    <rect x="86" y="0" width="76" height="26" rx="6" fill="#FF927D" stroke="#243B53" stroke-width="2.5"/>
+    <rect x="172" y="0" width="76" height="26" rx="6" fill="#F0715B" stroke="#243B53" stroke-width="2.5"/>
+    <g fill="#FFF8EC">
+      <rect x="10" y="6" width="14" height="10" rx="2"/>
+      <rect x="30" y="6" width="14" height="10" rx="2"/>
+      <rect x="50" y="6" width="14" height="10" rx="2"/>
+      <rect x="96" y="6" width="14" height="10" rx="2"/>
+      <rect x="116" y="6" width="14" height="10" rx="2"/>
+      <rect x="136" y="6" width="14" height="10" rx="2"/>
+      <rect x="182" y="6" width="14" height="10" rx="2"/>
+      <rect x="202" y="6" width="14" height="10" rx="2"/>
+      <rect x="224" y="6" width="16" height="10" rx="2"/>
+    </g>
+  </g>
+  <!-- Foreground meadows & pines -->
+  <path d="M0 475 Q260 430 560 490 Q700 518 800 480 L800 600 L0 600 Z" fill="#A9D9C1"/>
+  <path d="M0 520 Q340 485 800 540 L800 600 L0 600 Z" fill="#52A87E"/>
+  <!-- Cozy wooden chalet -->
+  <g transform="translate(560 440)">
+    <rect x="0" y="22" width="84" height="48" fill="#FFF8EC" stroke="#243B53" stroke-width="2.5"/>
+    <polygon points="-14,24 42,-12 98,24" fill="#243B53"/>
+    <rect x="16" y="34" width="16" height="16" fill="#FFD166" stroke="#243B53" stroke-width="2"/>
+    <rect x="52" y="34" width="16" height="16" fill="#FFD166" stroke="#243B53" stroke-width="2"/>
+  </g>
+  <!-- Pine trees -->
+  <polygon points="85,540 112,455 139,540" fill="#243B53"/>
+  <polygon points="130,555 154,480 178,555" fill="#315268"/>
+  <polygon points="680,555 708,465 736,555" fill="#243B53"/>
+</svg>

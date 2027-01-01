@@ -3,9 +3,10 @@ TPCommon.renderFooter();
 
 const trendingGrid = document.getElementById("trendingGrid");
 if (trendingGrid) {
-  trendingGrid.innerHTML = TPStore.DESTINATIONS.slice(0, 4)
-    .map(TPCommon.destinationCardHtml)
-    .join("");
+  const picks = ["udaipur", "paris", "manali", "tokyo"]
+    .map((id) => TPStore.DESTINATIONS.find((d) => d.id === id))
+    .filter(Boolean);
+  trendingGrid.innerHTML = picks.map(TPCommon.destinationCardHtml).join("");
   trendingGrid.querySelectorAll("[data-dest-id]").forEach((el) => {
     el.onclick = () => {
       window.location.href = `explore.html?highlight=${el.dataset.destId}`;

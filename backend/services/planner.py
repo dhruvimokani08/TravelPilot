@@ -61,6 +61,41 @@ DAY_TITLES = {
         "Sarnath Heritage & Chaat Trails",
         "Silk Looms & Glowing Aarti",
     ],
+    "paris": [
+        "Icons of the Seine & Eiffel Glow",
+        "Masterpieces, Gardens & Le Marais",
+        "Montmartre Art & Cozy Cafés",
+        "Hidden Courtyards & Patisseries",
+    ],
+    "tokyo": [
+        "Old Asakusa & Lantern Alleys",
+        "Shibuya Skyline & Forest Shrines",
+        "Markets, Museums & Ramen Nights",
+        "Digital Art & Arcade Finds",
+    ],
+    "bali": [
+        "Emerald Terraces & Ubud Calm",
+        "Water Temples & Artisan Markets",
+        "Clifftops, Waves & Sunset Kecak",
+        "Slow Villas & Tropical Flavours",
+    ],
+    "dubai": [
+        "Old Creek Souks & Downtown Glow",
+        "Golden Dunes & Starlit Safari",
+        "Marina Promenade & Coastal Brunch",
+        "Future Exhibits & Leisurely Shopping",
+    ],
+    "santorini": [
+        "Caldera Walks & Oia Sunset Magic",
+        "Turquoise Sailing & Volcanic Bays",
+        "Cliffside Villages & Greek Feasts",
+    ],
+    "swiss-alps": [
+        "Top of Europe & Glacier Peaks",
+        "Lauterbrunnen Waterfalls & Chalets",
+        "Lake Brienz Cruise & Chocolate",
+        "Scenic Rails & Alpine Meadows",
+    ],
 }
 
 
@@ -114,7 +149,7 @@ def _fallback_destination(name: str) -> dict[str, Any]:
     }
 
 
-def _packing_list(categories: list[str]) -> list[dict[str, Any]]:
+def _packing_list(categories: list[str], country: str = "India") -> list[dict[str, Any]]:
     items = [
         {"id": _make_id("pk"), "label": "Government ID & tickets", "category": "Documents", "packed": True},
         {"id": _make_id("pk"), "label": "Phone charger & power bank", "category": "Tech", "packed": True},
@@ -123,6 +158,10 @@ def _packing_list(categories: list[str]) -> list[dict[str, Any]]:
         {"id": _make_id("pk"), "label": "Sunscreen & basic meds", "category": "Essentials", "packed": False},
         {"id": _make_id("pk"), "label": "Compact umbrella", "category": "Essentials", "packed": False},
     ]
+    if country.lower() != "india":
+        items.insert(0, {"id": _make_id("pk"), "label": "Passport & visa documents", "category": "Documents", "packed": False})
+        items.append({"id": _make_id("pk"), "label": "Universal travel adapter", "category": "Tech", "packed": False})
+        items.append({"id": _make_id("pk"), "label": "Travel insurance copy", "category": "Documents", "packed": False})
     if "mountains" in categories:
         items.append({"id": _make_id("pk"), "label": "Warm fleece & windcheater", "category": "Clothing", "packed": False})
     if "beaches" in categories or "backwaters" in categories:
@@ -267,7 +306,7 @@ def generate_local_trip(form: dict[str, Any]) -> dict[str, Any]:
                 "budgetDelta": 0,
             }
         ],
-        "packingList": _packing_list(dest.get("categories", [])),
+        "packingList": _packing_list(dest.get("categories", []), dest.get("country", "India")),
         "memories": [],
         "engine": "local",
         "createdAt": now,

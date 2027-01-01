@@ -154,7 +154,7 @@
             </div>
             <span style="width:32px;height:32px;border-radius:50%;background:${d.accentColor};border:2px solid #243B53;display:inline-flex;align-items:center;justify-content:center;font-weight:800">→</span>
           </div>
-          <p class="text-xs muted mt-2 font-bold">📍 ${escapeHtml(d.state)} · 📅 ${d.idealDays} days · ${escapeHtml(d.bestSeason)}</p>
+          <p class="text-xs muted mt-2 font-bold">📍 ${d.country === "India" ? escapeHtml(d.state) : escapeHtml(d.country)} · 📅 ${d.idealDays} days · ${escapeHtml(d.bestSeason)}</p>
           <div class="flex-between mt-3" style="padding-top:10px;border-top:1px dashed rgba(36,59,83,0.16);font-size:0.78rem">
             <span class="muted">From <strong style="color:#243B53">${formatINR(d.avgDailyBudget)}</strong>/day</span>
             <strong style="color:#F0715B">View stops →</strong>

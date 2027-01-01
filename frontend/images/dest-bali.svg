@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A9DDF2"/>
+      <stop offset="55%" stop-color="#FFF8EC"/>
+      <stop offset="100%" stop-color="#FFD166"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6CBFE0"/>
+      <stop offset="100%" stop-color="#243B53"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <!-- Sun -->
+  <circle cx="590" cy="185" r="76" fill="#FFD166"/>
+  <circle cx="590" cy="185" r="102" fill="#FF927D" opacity="0.22"/>
+  <!-- Soft clouds -->
+  <ellipse cx="180" cy="115" rx="68" ry="20" fill="#FFF8EC" opacity="0.9"/>
+  <ellipse cx="220" cy="105" rx="44" ry="22" fill="#FFF8EC" opacity="0.95"/>
+  <ellipse cx="640" cy="100" rx="58" ry="16" fill="#FFF8EC" opacity="0.8"/>
+  <!-- Distant volcano silhouette -->
+  <path d="M250 325 L430 165 L520 225 L620 325 Z" fill="#8AB8B0" opacity="0.55"/>
+  <!-- Ocean horizon -->
+  <rect x="0" y="320" width="800" height="120" fill="url(#sea)"/>
+  <path d="M40 355 Q130 348 220 355 T400 355" stroke="#FFF8EC" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M470 382 Q550 374 630 382 T780 382" stroke="#FFD166" stroke-width="3" fill="none" opacity="0.55"/>
+  <!-- Cliffside temple promontory -->
+  <path d="M480 350 Q560 285 740 300 L800 300 L800 440 L440 440 Z" fill="#2F5266"/>
+  <!-- Balinese Pagoda Temple -->
+  <g transform="translate(590 228)">
+    <rect x="-14" y="54" width="28" height="32" fill="#243B53"/>
+    <polygon points="-34,56 34,56 22,44 -22,44" fill="#243B53"/>
+    <polygon points="-28,42 28,42 18,30 -18,30" fill="#314E68"/>
+    <polygon points="-22,28 22,28 12,16 -12,16" fill="#243B53"/>
+    <polygon points="-15,14 15,14 0,-4" fill="#FF927D"/>
+  </g>
+  <!-- Mint emerald terraced rice fields foreground -->
+  <path d="M0 390 Q210 350 430 415 Q620 465 800 415 L800 600 L0 600 Z" fill="#A9D9C1"/>
+  <path d="M0 435 Q200 395 450 455 Q640 500 800 455 L800 600 L0 600 Z" fill="#77C29E"/>
+  <path d="M0 485 Q230 445 480 500 Q650 535 800 498 L800 600 L0 600 Z" fill="#52A87E"/>
+  <path d="M0 540 Q250 505 510 548 Q670 572 800 545 L800 600 L0 600 Z" fill="#3A8763"/>
+  <!-- Terrace shimmer lines -->
+  <path d="M40 440 Q210 406 410 455" stroke="#FFF8EC" stroke-width="4" fill="none" opacity="0.45"/>
+  <path d="M20 492 Q230 456 460 508" stroke="#FFF8EC" stroke-width="4" fill="none" opacity="0.38"/>
+  <!-- Palm tree left -->
+  <path d="M90 600 Q110 430 148 270" stroke="#243B53" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <g transform="translate(148 268)" fill="#243B53">
+    <path d="M0 0 Q-70 -28 -115 24 Q-56 12 0 0"/>
+    <path d="M0 0 Q-50 -62 -24 -102 Q-4 -42 0 0"/>
+    <path d="M0 0 Q38 -65 96 -42 Q42 -12 0 0"/>
+    <path d="M0 0 Q68 -16 112 36 Q48 20 0 0"/>
+    <path d="M0 0 Q10 46 -18 82 Q-8 30 0 0"/>
+  </g>
+</svg>

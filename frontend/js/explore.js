@@ -13,6 +13,7 @@ const CATEGORIES = [
 
 let state = {
   query: "",
+  region: TPCommon.getParam("region") || "all",
   category: "all",
   mood: TPCommon.getParam("mood") || "all",
 };
@@ -25,9 +26,22 @@ const modal = document.getElementById("destModal");
 const modalContent = document.getElementById("modalContent");
 
 function renderChips() {
-  categoryChips.innerHTML = CATEGORIES.map(
-    (c) => `<button class="chip ${state.category === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
-  ).join("");
+  const regions = [
+    ["all", "🗺️ All Regions"],
+    ["india", "🇮🇳 India"],
+    ["international", "🌍 International"],
+  ];
+  categoryChips.innerHTML =
+    regions
+      .map(([id, label]) => `<button class="chip ${state.region === id ? "active" : ""}" style="${state.region === id ? "background:#A9DDF2" : ""}" data-reg="${id}">${label}</button>`)
+      .join("") +
+    `<span style="width:1px;height:24px;background:rgba(36,59,83,0.16);margin:auto 4px"></span>` +
+    CATEGORIES.map(
+      (c) => `<button class="chip ${state.category === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
+    ).join("");
+  categoryChips.querySelectorAll("[data-reg]").forEach((btn) => {
+    btn.onclick = () => { state.region = btn.dataset.reg; renderChips(); renderGrid(); };
+  });
   categoryChips.querySelectorAll("[data-cat]").forEach((btn) => {
     btn.onclick = () => { state.category = btn.dataset.cat; renderChips(); renderGrid(); };
   });
@@ -50,10 +64,12 @@ function renderGrid() {
       !q ||
       d.name.toLowerCase().includes(q) ||
       d.state.toLowerCase().includes(q) ||
+      d.country.toLowerCase().includes(q) ||
       d.tagline.toLowerCase().includes(q);
+    const matchR = state.region === "all" || (d.region || (d.country === "India" ? "india" : "international")) === state.region;
     const matchC = state.category === "all" || d.categories.includes(state.category);
     const matchM = state.mood === "all" || d.moods.includes(state.mood);
-    return matchQ && matchC && matchM;
+    return matchQ && matchR && matchC && matchM;
   });
 
   if (!list.length) {

@@ -17,6 +17,7 @@ const addDays = (n) => {
 };
 
 let step = 1;
+let regionFilter = "all";
 const form = {
   destinationId: TPCommon.getParam("destination") || "udaipur",
   customDestination: "",
@@ -61,23 +62,49 @@ function render() {
   const days = Math.max(1, Math.min(7, Math.round((new Date(form.endDate) - new Date(form.startDate)) / 86400000) + 1));
 
   if (step === 1) {
+    const destList = TPStore.DESTINATIONS.filter(
+      (d) => regionFilter === "all" || (d.region || (d.country === "India" ? "india" : "international")) === regionFilter
+    );
     stepContent.innerHTML = `
-      <h2 style="font-size:1.85rem">1. Where are you going?</h2>
-      <p class="muted text-sm mt-1">Pick a curated postcard destination or enter your own dream place.</p>
+      <div class="flex-between">
+        <div>
+          <h2 style="font-size:1.85rem">1. Where are you going?</h2>
+          <p class="muted text-sm mt-1">Choose from India or international postcard destinations, or enter your own.</p>
+        </div>
+        <div class="chip-row">
+          <button class="chip ${regionFilter === "all" ? "active" : ""}" data-rf="all">All (13)</button>
+          <button class="chip ${regionFilter === "india" ? "active" : ""}" data-rf="india">🇮🇳 India</button>
+          <button class="chip ${regionFilter === "international" ? "active" : ""}" data-rf="international">🌍 International</button>
+        </div>
+      </div>
       <div class="grid grid-4 mt-4" style="gap:12px">
-        ${TPStore.DESTINATIONS.map(
+        ${destList.map(
           (d) => `
           <div class="postcard" data-pick="${d.id}" style="padding:8px;${form.destinationId === d.id && !form.customDestination ? "border:3px solid #243B53;box-shadow:0 0 0 4px rgba(255,209,102,0.7)" : ""}">
-            <div class="postcard-img-wrap"><img src="${d.image}" alt="${d.name}" /></div>
+            <div class="postcard-img-wrap">
+              <img src="${d.image}" alt="${d.name}" />
+              <span class="postcard-code" style="font-size:0.65rem">${d.country === "India" ? "IN" : d.country.slice(0, 2).toUpperCase()}</span>
+            </div>
             <strong style="margin-top:8px;font-size:0.95rem">${d.name}</strong>
-            <span class="text-xs muted">${d.tagline}</span>
+            <span class="text-xs muted">${d.country === "India" ? d.tagline : d.country}</span>
           </div>`
         ).join("")}
       </div>
-      <input id="customDest" class="input mt-4" value="${TPCommon.escapeHtml(form.customDestination)}" placeholder="Or type another destination (e.g. Rishikesh, Pondicherry)..." />
+      <input id="customDest" class="input mt-4" value="${TPCommon.escapeHtml(form.customDestination)}" placeholder="Or type another destination anywhere in the world (e.g. Rome, Singapore, Rishikesh)..." />
     `;
+    stepContent.querySelectorAll("[data-rf]").forEach((el) => {
+      el.onclick = () => { regionFilter = el.dataset.rf; render(); };
+    });
     stepContent.querySelectorAll("[data-pick]").forEach((el) => {
-      el.onclick = () => { form.destinationId = el.dataset.pick; form.customDestination = ""; render(); };
+      el.onclick = () => {
+        form.destinationId = el.dataset.pick;
+        form.customDestination = "";
+        const picked = TPStore.DESTINATIONS.find((x) => x.id === el.dataset.pick);
+        if (picked && picked.country !== "India" && form.budget < 65000) {
+          form.budget = Math.max(85000, picked.avgDailyBudget * days);
+        }
+        render();
+      };
     });
     document.getElementById("customDest").oninput = (e) => {
       form.customDestination = e.target.value;
@@ -129,9 +156,9 @@ function render() {
       <div class="card-warm mt-6" style="padding:32px;text-align:center">
         <div id="budDisplay" class="font-display" style="font-size:3rem;font-weight:800">${TPCommon.formatINR(form.budget)}</div>
         <p class="text-xs muted font-bold mt-1">~${TPCommon.formatINR(form.budget / form.travellers)} / person · ~${TPCommon.formatINR(form.budget / days)} / day</p>
-        <input id="budRange" type="range" min="8000" max="150000" step="2000" value="${form.budget}" style="width:100%;margin-top:20px;accent-color:#FF927D" />
+        <input id="budRange" type="range" min="10000" max="350000" step="5000" value="${Math.min(350000, form.budget)}" style="width:100%;margin-top:20px;accent-color:#FF927D" />
         <div class="chip-row mt-4" style="justify-content:center">
-          ${[15000, 28000, 45000, 75000, 120000].map((v) => `<button class="chip ${form.budget === v ? "active" : ""}" data-bv="${v}">${TPCommon.formatINR(v)}</button>`).join("")}
+          ${[25000, 45000, 85000, 150000, 250000].map((v) => `<button class="chip ${form.budget === v ? "active" : ""}" data-bv="${v}">${TPCommon.formatINR(v)}</button>`).join("")}
         </div>
       </div>
     `;
