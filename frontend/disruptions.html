@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disruption Management Centre — TravelPilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="padding-top:28px">
+    <div class="flex-between" style="margin-bottom:16px">
+      <a id="backToDash" href="trips.html" class="font-bold text-sm muted">← Back to Trip Dashboard</a>
+      <a id="toBuddy" href="buddy.html" class="btn btn-secondary btn-sm">🤖 Ask Pilot Buddy</a>
+    </div>
+
+    <div class="banner-dark">
+      <div class="banner-inner flex-between">
+        <div style="max-width:600px">
+          <span class="badge" style="background:#FF927D;border-color:#243B53">🛡️ Intelligent Recovery Agent</span>
+          <h1 style="font-size:2.4rem;margin-top:10px">Disruption Management Centre</h1>
+          <p style="opacity:0.84;font-size:0.95rem;margin-top:6px">
+            Simulate closures, heavy rain, transport delays, or budget cuts. Preview every replacement side by side before applying changes.
+          </p>
+        </div>
+        <div id="statsRow" class="flex gap-3"></div>
+      </div>
+    </div>
+
+    <div id="appliedNotice" style="display:none;margin-top:18px" class="card"></div>
+
+    <div class="grid dash-layout mt-6" style="grid-template-columns:1fr 1.35fr;align-items:start">
+      <div class="card" style="display:grid;gap:14px">
+        <h2 style="font-size:1.35rem">What-If Disruption Simulator</h2>
+        <div class="grid grid-2" style="gap:10px">
+          <div>
+            <label class="label">Target Day</label>
+            <select id="simDay" class="select"></select>
+          </div>
+          <div>
+            <label class="label">Target Stop</label>
+            <select id="simActivity" class="select"></select>
+          </div>
+        </div>
+
+        <div class="card-warm" style="padding:14px;display:grid;gap:10px">
+          <div>
+            <div class="flex-between text-xs font-bold"><span>Delay Simulation</span><span id="delayVal" style="color:#F0715B">+120 min</span></div>
+            <input id="delayRange" type="range" min="30" max="240" step="30" value="120" style="width:100%" />
+          </div>
+          <div>
+            <div class="flex-between text-xs font-bold"><span>Budget Cut</span><span id="cutVal" style="color:#3B9BC2">-20%</span></div>
+            <input id="cutRange" type="range" min="10" max="40" step="5" value="20" style="width:100%" />
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap:10px">
+          <button class="btn btn-secondary" style="background:rgba(255,146,125,0.28);border-radius:16px;flex-direction:column;padding:14px" onclick="window.runSim('attraction-closed')">
+            <span>🚫 Attraction Closed</span>
+            <span class="text-xs muted">Swap target stop</span>
+          </button>
+          <button class="btn btn-secondary" style="background:rgba(169,221,242,0.45);border-radius:16px;flex-direction:column;padding:14px" onclick="window.runSim('heavy-rain')">
+            <span>🌧️ Heavy Rain</span>
+            <span class="text-xs muted">Go indoor-safe</span>
+          </button>
+          <button class="btn btn-secondary" style="background:rgba(255,209,102,0.45);border-radius:16px;flex-direction:column;padding:14px" onclick="window.runSim('transport-delay')">
+            <span>⏱️ Transport Delay</span>
+            <span class="text-xs muted">Shift timeline</span>
+          </button>
+          <button class="btn btn-secondary" style="background:rgba(169,217,193,0.45);border-radius:16px;flex-direction:column;padding:14px" onclick="window.runSim('budget-cut')">
+            <span>💰 Budget Cut</span>
+            <span class="text-xs muted">Trim trip costs</span>
+          </button>
+        </div>
+
+        <textarea id="customNote" class="textarea" rows="2" placeholder="Or describe a custom issue (e.g. 'Boat ride cancelled due to wind')..."></textarea>
+        <button class="btn btn-primary" onclick="window.runSim('custom')">✨ Analyze &amp; Propose Recovery</button>
+      </div>
+
+      <div style="display:grid;gap:20px">
+        <div id="proposalBox" class="card-warm" style="text-align:center;padding:38px 24px">
+          <p style="font-size:2.4rem">🛟</p>
+          <h3 class="mt-2" style="font-size:1.35rem">Pick a scenario to preview recovery</h3>
+          <p class="text-sm muted mt-1">Nothing changes in your trip until you click <strong>Approve &amp; Apply</strong>.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.25rem;margin-bottom:12px">📜 Change History</h3>
+          <div id="historyList" style="display:grid;gap:10px"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/disruptions.js"></script>
+</body>
+</html>

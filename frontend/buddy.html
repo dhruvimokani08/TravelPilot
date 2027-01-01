@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilot Buddy AI — TravelPilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="max-width:920px;padding-top:28px">
+    <div class="flex-between" style="margin-bottom:16px">
+      <a id="backDash" href="trips.html" class="font-bold text-sm muted">← Back to Trip Dashboard</a>
+      <a id="toDisrupt" href="disruptions.html" class="btn btn-secondary btn-sm">🛡️ Disruption Centre</a>
+    </div>
+
+    <div class="chat-shell">
+      <div class="chat-head">
+        <div class="flex" style="align-items:center;gap:12px">
+          <span style="width:44px;height:44px;border-radius:14px;background:#FFD166;border:2px solid #243B53;display:flex;align-items:center;justify-content:center;font-size:1.3rem">🤖</span>
+          <div>
+            <h1 style="font-size:1.5rem">Pilot Buddy</h1>
+            <p id="buddySubtitle" class="text-xs font-bold muted">Connected to your live trip</p>
+          </div>
+        </div>
+        <span class="badge" style="background:#fff">✨ Function Calling Active</span>
+      </div>
+
+      <div id="chatBody" class="chat-body"></div>
+
+      <div id="promptBar" class="chat-prompts"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" class="input" placeholder="Ask Pilot Buddy anything about your trip..." style="border-radius:9999px" />
+        <button type="submit" class="btn btn-primary btn-sm" style="padding:0 20px">Send ➤</button>
+      </form>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/buddy.js"></script>
+</body>
+</html>

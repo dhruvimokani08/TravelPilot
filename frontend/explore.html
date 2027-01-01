@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Destinations — TravelPilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="padding-top:36px">
+    <div class="flex-between">
+      <div>
+        <span class="section-kicker">Where should your compass point?</span>
+        <h1 class="section-title" style="font-size:2.6rem">Explore Destinations</h1>
+        <p class="muted text-sm mt-1">Search beaches, misty mountains, royal forts, and serene backwaters.</p>
+      </div>
+      <a href="create.html" class="btn btn-primary">✨ Create Custom Trip</a>
+    </div>
+
+    <div class="card-warm mt-6" style="display:grid;gap:14px">
+      <input id="searchInput" type="text" class="input" placeholder="🔍 Search Udaipur, beaches, palaces, coffee cafés..." style="border-radius:9999px" />
+      <div id="categoryChips" class="chip-row"></div>
+      <div id="moodChips" class="chip-row" style="padding-top:10px;border-top:1px dashed rgba(36,59,83,0.16)"></div>
+    </div>
+
+    <div id="destGrid" class="grid grid-3 mt-6"></div>
+  </main>
+
+  <!-- Destination Modal -->
+  <div id="destModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

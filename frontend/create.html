@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Your Trip — TravelPilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="max-width:880px;padding-top:36px">
+    <div style="text-align:center;margin-bottom:22px">
+      <span class="section-kicker">Let’s craft your journey</span>
+      <h1 class="section-title" style="font-size:2.6rem">Create Your Trip</h1>
+    </div>
+
+    <!-- Step Progress -->
+    <div class="card-warm">
+      <div style="position:relative;height:12px;border-radius:9999px;background:#FFF3D6;border:1.5px solid rgba(36,59,83,0.14);margin-bottom:14px">
+        <div id="wizardBar" style="height:100%;border-radius:9999px;background:linear-gradient(90deg,#A9DDF2,#FFD166,#FF927D);width:12%;transition:width 0.3s ease"></div>
+        <span id="wizardPlane" style="position:absolute;top:50%;left:12%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #243B53;display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:left 0.3s ease">✈️</span>
+      </div>
+      <div id="stepPills" class="chip-row" style="justify-content:space-between"></div>
+    </div>
+
+    <!-- Dynamic Step Card -->
+    <div class="card mt-4" style="padding:32px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between">
+      <div id="stepContent"></div>
+      <div class="flex-between mt-6" style="padding-top:18px;border-top:2px dashed rgba(36,59,83,0.12)">
+        <button id="prevBtn" class="btn btn-secondary btn-sm">← Back</button>
+        <button id="nextBtn" class="btn btn-primary">Next Step →</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/create.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Dashboard — TravelPilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="padding-top:28px">
+    <div class="flex-between" style="margin-bottom:16px">
+      <a href="trips.html" class="font-bold text-sm muted">← Back to My Trips</a>
+      <span id="engineBadge" class="badge">✨ Smart Local Engine</span>
+    </div>
+
+    <div id="tripBanner" class="banner-dark"></div>
+
+    <div id="dashTabs" class="chip-row mt-4"></div>
+
+    <div id="dashBody" class="mt-6"></div>
+  </main>
+
+  <!-- Add Activity Modal -->
+  <div id="addActModal" class="modal-backdrop">
+    <form id="addActForm" class="modal-box" style="max-width:460px;padding:28px;display:grid;gap:12px">
+      <button type="button" id="closeAddAct" class="modal-close">✕</button>
+      <h3 style="font-size:1.5rem">Add Stop</h3>
+      <input id="actName" class="input" required placeholder="Activity name" />
+      <input id="actLocation" class="input" placeholder="Area / location" />
+      <div class="grid grid-3" style="gap:8px">
+        <input id="actTime" type="time" class="input" value="15:00" />
+        <input id="actDuration" type="number" class="input" min="15" step="15" value="60" placeholder="Min" />
+        <input id="actCost" type="number" class="input" min="0" step="50" value="400" placeholder="Cost ₹" />
+      </div>
+      <div class="flex-between">
+        <select id="actCategory" class="select" style="width:auto">
+          <option value="sightseeing">Sightseeing</option>
+          <option value="food">Food</option>
+          <option value="culture">Culture</option>
+          <option value="nature">Nature</option>
+          <option value="adventure">Adventure</option>
+          <option value="relaxation">Relaxation</option>
+        </select>
+        <label class="text-sm font-bold" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input id="actIndoor" type="checkbox" /> Indoor spot
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary mt-2">Save Stop</button>
+    </form>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

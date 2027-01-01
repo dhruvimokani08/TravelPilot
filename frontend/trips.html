@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Trips &amp; Digital Passport — TravelPilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="padding-top:36px">
+    <div class="flex-between">
+      <div>
+        <span class="section-kicker">Your saved journeys</span>
+        <h1 class="section-title" style="font-size:2.6rem">My Trips</h1>
+      </div>
+      <a href="create.html" class="btn btn-primary">+ Plan New Trip</a>
+    </div>
+
+    <div id="tripFilters" class="chip-row mt-4"></div>
+    <div id="tripsGrid" class="grid grid-3 mt-6"></div>
+
+    <!-- Digital Travel Passport -->
+    <section class="section">
+      <div class="banner-dark">
+        <div class="banner-inner grid dash-layout" style="grid-template-columns:1fr 1.9fr;align-items:center;gap:28px">
+          <div>
+            <span class="badge" style="background:#FFD166;border-color:#243B53">🛂 DIGITAL PASSPORT</span>
+            <h2 style="font-size:2.2rem;margin-top:12px">Your Destination Stamps</h2>
+            <p class="text-sm mt-2" style="opacity:0.82">
+              Every trip you mark <strong>Completed</strong> inks a vintage destination stamp inside your TravelPilot booklet.
+            </p>
+            <div class="flex gap-3 mt-4">
+              <div>
+                <p id="stampCount" class="font-display" style="font-size:2rem;font-weight:800;color:#FFD166">0</p>
+                <p class="text-xs" style="opacity:0.75">EARNED STAMPS</p>
+              </div>
+              <div style="margin-left:20px">
+                <p id="daysPlannedCount" class="font-display" style="font-size:2rem;font-weight:800;color:#A9DDF2">0</p>
+                <p class="text-xs" style="opacity:0.75">DAYS PLANNED</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="passportGrid" style="background:#FFF8EC;border-radius:24px;padding:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px;color:#243B53"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/trips.js"></script>
+</body>
+</html>
