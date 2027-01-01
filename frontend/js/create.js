@@ -47,10 +47,7 @@ function renderProgress() {
     (s) => `<button class="chip ${step === s.id ? "active" : ""}" style="${step > s.id ? "background:#A9D9C1;color:#243B53" : ""}" data-s="${s.id}">${step > s.id ? "✓" : s.emoji} ${s.label}</button>`
   ).join("");
   stepPills.querySelectorAll("[data-s]").forEach((b) => {
-    b.onclick = () => {
-      step = Number(b.dataset.s);
-      render();
-    };
+    b.onclick = () => { step = Number(b.dataset.s); render(); };
   });
 }
 
@@ -77,14 +74,10 @@ function render() {
           </div>`
         ).join("")}
       </div>
-      <input id="customDest" class="input mt-4" value="${form.customDestination}" placeholder="Or type another destination (e.g. Rishikesh, Pondicherry)..." />
+      <input id="customDest" class="input mt-4" value="${TPCommon.escapeHtml(form.customDestination)}" placeholder="Or type another destination (e.g. Rishikesh, Pondicherry)..." />
     `;
     stepContent.querySelectorAll("[data-pick]").forEach((el) => {
-      el.onclick = () => {
-        form.destinationId = el.dataset.pick;
-        form.customDestination = "";
-        render();
-      };
+      el.onclick = () => { form.destinationId = el.dataset.pick; form.customDestination = ""; render(); };
     });
     document.getElementById("customDest").oninput = (e) => {
       form.customDestination = e.target.value;
@@ -98,17 +91,14 @@ function render() {
         <div class="card-warm"><label class="label">Departure Date</label><input id="startD" type="date" class="input" value="${form.startDate}" /></div>
         <div class="card-warm"><label class="label">Return Date</label><input id="endD" type="date" class="input" min="${form.startDate}" value="${form.endDate}" /></div>
       </div>
-      <div class="badge mt-4" style="background:#A9DDF2;font-size:0.88rem;padding:8px 16px">✨ That’s a ${days}-day ${form.customDestination || selectedDest?.name} adventure!</div>
+      <div class="badge mt-4" style="background:#A9DDF2;font-size:0.88rem;padding:8px 16px">✨ That’s a ${days}-day ${TPCommon.escapeHtml(form.customDestination || selectedDest?.name)} adventure!</div>
     `;
     document.getElementById("startD").onchange = (e) => {
       form.startDate = e.target.value;
       if (form.endDate < form.startDate) form.endDate = form.startDate;
       render();
     };
-    document.getElementById("endD").onchange = (e) => {
-      form.endDate = e.target.value;
-      render();
-    };
+    document.getElementById("endD").onchange = (e) => { form.endDate = e.target.value; render(); };
   } else if (step === 3) {
     stepContent.innerHTML = `
       <h2 style="font-size:1.85rem">3. Who’s joining the crew?</h2>
@@ -186,27 +176,54 @@ function render() {
       <div style="text-align:center;padding:12px 0">
         <div style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:#FFD166;border:2px solid #243B53;display:flex;align-items:center;justify-content:center;font-size:2.2rem">✈️</div>
         <h2 style="font-size:2rem;margin-top:16px">Your adventure is ready to be planned!</h2>
-        <p class="muted text-sm mt-1">Review your postcard summary and generate your full itinerary.</p>
+        <p class="muted text-sm mt-1">This trip will be saved privately to <strong>${TPCommon.escapeHtml(TPStore.getUser()?.email || "your account")}</strong>.</p>
         <div class="card-warm grid grid-2 mt-6" style="max-width:520px;margin-left:auto;margin-right:auto;text-align:left;border-style:dashed">
-          <div><span class="label">Destination</span><strong>${form.customDestination || selectedDest?.name}</strong></div>
+          <div><span class="label">Destination</span><strong>${TPCommon.escapeHtml(form.customDestination || selectedDest?.name)}</strong></div>
           <div><span class="label">Duration</span><strong>${days} Days (${form.startDate})</strong></div>
           <div><span class="label">Crew</span><strong>${form.travellers} · ${form.travellerType}</strong></div>
           <div><span class="label">Budget</span><strong>${TPCommon.formatINR(form.budget)}</strong></div>
         </div>
-        <button id="genBtn" class="btn btn-primary mt-6" style="padding:14px 32px;font-size:1rem">✨ Generate My Itinerary</button>
+        <div id="genError" style="color:#991b1b;font-size:0.84rem;font-weight:700;margin-top:14px"></div>
+        <button id="genBtn" class="btn btn-primary mt-4" style="padding:14px 32px;font-size:1rem">✨ Generate My Itinerary</button>
       </div>
     `;
     document.getElementById("genBtn").onclick = async () => {
       const btn = document.getElementById("genBtn");
+      const errBox = document.getElementById("genError");
       btn.disabled = true;
       btn.textContent = "⏳ Building your smart itinerary...";
-      const trip = await TPApi.generateTrip(form);
-      TPStore.addTrip(trip);
-      window.location.href = `dashboard.html?id=${trip.id}`;
+      errBox.textContent = "";
+      try {
+        const trip = await TPApi.generateTrip(form);
+        window.location.href = `dashboard.html?id=${encodeURIComponent(trip.id)}`;
+      } catch (err) {
+        if (err.authRequired) {
+          TPStore.redirectToLogin("Please sign in or log in to create a trip.");
+          return;
+        }
+        errBox.textContent = err.message || "Could not create trip.";
+        btn.disabled = false;
+        btn.textContent = "✨ Generate My Itinerary";
+      }
     };
   }
 }
 
 prevBtn.onclick = () => { step = Math.max(1, step - 1); render(); };
 nextBtn.onclick = () => { step = Math.min(7, step + 1); render(); };
-render();
+
+(async () => {
+  stepContent.innerHTML = `<p class="muted font-bold" style="text-align:center;padding:60px 0">Checking your TravelPilot session...</p>`;
+  prevBtn.style.display = "none";
+  nextBtn.style.display = "none";
+  try {
+    const user = await TPApi.requireAuth("Please sign in or log in first to create a trip.");
+    if (!user) return;
+    TPCommon.renderNavbar("");
+    prevBtn.style.display = "inline-flex";
+    nextBtn.style.display = "inline-flex";
+    render();
+  } catch (err) {
+    TPCommon.renderBackendError(stepContent, err);
+  }
+})();

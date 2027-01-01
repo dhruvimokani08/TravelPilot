@@ -1,8 +1,8 @@
 TPCommon.renderNavbar("trips");
 TPCommon.renderFooter();
 
-const tripId = TPCommon.getParam("id") || "trip-udaipur-demo";
-let trip = TPStore.getTrip(tripId);
+const tripIdParam = TPCommon.getParam("id") || "";
+let trip = null;
 let activeTab = "itinerary";
 let activeDay = 1;
 let mapInstance = null;
@@ -14,8 +14,12 @@ const dashBody = document.getElementById("dashBody");
 const engineBadge = document.getElementById("engineBadge");
 const addModal = document.getElementById("addActModal");
 
-function refreshTrip() {
-  trip = TPStore.getTrip(tripId);
+async function saveAndRefresh(msg) {
+  trip = await TPApi.updateTrip(trip);
+  renderBanner();
+  renderTabs();
+  renderBody();
+  if (msg) TPCommon.showToast(msg);
 }
 
 function renderBanner() {
@@ -25,22 +29,22 @@ function renderBanner() {
   engineBadge.textContent = trip.engine === "gemini" ? "✨ Planned with Gemini AI" : "✨ Smart Local Engine";
 
   banner.innerHTML = `
-    <img src="${trip.destinationImage}" alt="${trip.destinationName}" class="banner-bg" />
+    <img src="${trip.destinationImage}" alt="${TPCommon.escapeHtml(trip.destinationName)}" class="banner-bg" />
     <div class="banner-inner flex-between">
       <div>
         <div class="chip-row">
           <span class="badge" style="background:#FFD166;text-transform:uppercase">${trip.status}</span>
           ${trip.status === "upcoming" && dUntil >= 0 ? `<span class="badge" style="background:#A9D9C1">⏳ ${dUntil === 0 ? "Today!" : `${dUntil}d to go`}</span>` : ""}
-          ${conflicts ? `<a href="disruptions.html?id=${trip.id}" class="badge" style="background:#FF927D">⚠ ${conflicts} conflict(s)</a>` : `<span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.3)">✓ Schedule healthy</span>`}
+          ${conflicts ? `<a href="disruptions.html?id=${encodeURIComponent(trip.id)}" class="badge" style="background:#FF927D">⚠ ${conflicts} conflict(s)</a>` : `<span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.3)">✓ Schedule healthy</span>`}
         </div>
-        <h1 style="font-size:2.4rem;margin-top:10px">${trip.title}</h1>
+        <h1 style="font-size:2.4rem;margin-top:10px">${TPCommon.escapeHtml(trip.title)}</h1>
         <p class="text-sm mt-2" style="opacity:0.9">
-          📍 ${trip.destinationName} · 📅 ${trip.startDate} → ${trip.endDate} (${trip.days.length}d) · 💰 ${TPCommon.formatINR(b.totalSpent)} / ${TPCommon.formatINR(b.totalBudget)}
+          📍 ${TPCommon.escapeHtml(trip.destinationName)} · 📅 ${trip.startDate} → ${trip.endDate} (${trip.days.length}d) · 💰 ${TPCommon.formatINR(b.totalSpent)} / ${TPCommon.formatINR(b.totalBudget)}
         </p>
       </div>
       <div class="flex gap-2" style="flex-wrap:wrap">
-        <a href="disruptions.html?id=${trip.id}" class="btn btn-primary btn-sm">🛡️ Disruption Centre</a>
-        <a href="buddy.html?id=${trip.id}" class="btn btn-sky btn-sm">🤖 Pilot Buddy</a>
+        <a href="disruptions.html?id=${encodeURIComponent(trip.id)}" class="btn btn-primary btn-sm">🛡️ Disruption Centre</a>
+        <a href="buddy.html?id=${encodeURIComponent(trip.id)}" class="btn btn-sky btn-sm">🤖 Pilot Buddy</a>
       </div>
     </div>
   `;
@@ -51,18 +55,14 @@ function renderTabs() {
     ["itinerary", "📅 Daily Itinerary"],
     ["map", "🗺️ Interactive Map"],
     ["budget", "💰 Budget Overview"],
-    ["backups", `🛟 Backups (${trip.backupActivities.length})`],
+    ["backups", `🛟 Backups (${(trip.backupActivities || []).length})`],
     ["info", "🌤️ Weather & Info"],
   ];
   dashTabs.innerHTML = tabs
     .map(([id, label]) => `<button class="chip ${activeTab === id ? "active" : ""}" data-tab="${id}">${label}</button>`)
     .join("");
   dashTabs.querySelectorAll("[data-tab]").forEach((btn) => {
-    btn.onclick = () => {
-      activeTab = btn.dataset.tab;
-      renderTabs();
-      renderBody();
-    };
+    btn.onclick = () => { activeTab = btn.dataset.tab; renderTabs(); renderBody(); };
   });
 }
 
@@ -86,7 +86,7 @@ function mountLeaflet(containerId, dayFilter) {
     daysToDraw.forEach((day) => {
       const color = colors[(day.dayNumber - 1) % colors.length];
       const lineCoords = [];
-      day.activities.forEach((act, idx) => {
+      (day.activities || []).forEach((act, idx) => {
         const ll = [act.lat, act.lng];
         lineCoords.push(ll);
         allBounds.push(ll);
@@ -98,7 +98,7 @@ function mountLeaflet(containerId, dayFilter) {
         });
         L.marker(ll, { icon })
           .addTo(mapInstance)
-          .bindPopup(`<strong>${act.name}</strong><br>${act.startTime}–${act.endTime} · ${TPCommon.formatINR(act.cost)}`);
+          .bindPopup(`<strong>${TPCommon.escapeHtml(act.name)}</strong><br>${act.startTime}–${act.endTime} · ${TPCommon.formatINR(act.cost)}`);
       });
       if (lineCoords.length > 1) {
         L.polyline(lineCoords, { color, weight: 4, dashArray: "6 8" }).addTo(mapInstance);
@@ -131,17 +131,17 @@ function renderBody() {
 
           <div class="card-warm">
             <span class="label" style="color:#F0715B">Day ${currentDay.dayNumber} · ${currentDay.date}</span>
-            <h2 style="font-size:1.55rem">${currentDay.title}</h2>
-            <p class="text-xs muted mt-1">${currentDay.summary}</p>
+            <h2 style="font-size:1.55rem">${TPCommon.escapeHtml(currentDay.title)}</h2>
+            <p class="text-xs muted mt-1">${TPCommon.escapeHtml(currentDay.summary)}</p>
           </div>
 
           ${dayConflicts
             .map(
-              (c) => `<div class="card" style="background:#fff1f1;border-color:#FF927D;padding:12px 16px;font-size:0.82rem"><strong>⚠ ${c.message}</strong> <span class="muted">${c.suggestion}</span></div>`
+              (c) => `<div class="card" style="background:#fff1f1;border-color:#FF927D;padding:12px 16px;font-size:0.82rem"><strong>⚠ ${TPCommon.escapeHtml(c.message)}</strong> <span class="muted">${TPCommon.escapeHtml(c.suggestion)}</span></div>`
             )
             .join("")}
 
-          ${currentDay.activities
+          ${(currentDay.activities || [])
             .map(
               (act, idx) => `
             <div class="card" style="padding:18px">
@@ -150,9 +150,9 @@ function renderBody() {
                 <div class="flex gap-3" style="align-items:flex-start">
                   <span style="width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#FFD166;border:2px solid #243B53;display:flex;align-items:center;justify-content:center;font-weight:800">${idx + 1}</span>
                   <div>
-                    <h3 style="font-size:1.15rem">${act.name}</h3>
-                    <p class="text-xs muted font-bold mt-1">${act.startTime}–${act.endTime} · 📍 ${act.location}</p>
-                    <p class="text-sm muted mt-2">${act.description}</p>
+                    <h3 style="font-size:1.15rem">${TPCommon.escapeHtml(act.name)}</h3>
+                    <p class="text-xs muted font-bold mt-1">${act.startTime}–${act.endTime} · 📍 ${TPCommon.escapeHtml(act.location)}</p>
+                    <p class="text-sm muted mt-2">${TPCommon.escapeHtml(act.description)}</p>
                   </div>
                 </div>
                 <span class="badge">${act.indoor ? "☔ Indoor" : "Outdoor"}</span>
@@ -169,8 +169,7 @@ function renderBody() {
                   <button class="chip" style="padding:4px 9px;color:#dc2626" data-del="${act.id}">✕</button>
                 </div>
               </div>
-            </div>
-          `
+            </div>`
             )
             .join("")}
         </div>
@@ -197,41 +196,36 @@ function renderBody() {
     dashBody.querySelectorAll("[data-day]").forEach((btn) => {
       btn.onclick = () => { activeDay = Number(btn.dataset.day); renderBody(); };
     });
-    dashBody.querySelectorAll("[data-up]").forEach((btn) => {
-      btn.onclick = () => moveAct(Number(btn.dataset.up), -1);
-    });
-    dashBody.querySelectorAll("[data-dn]").forEach((btn) => {
-      btn.onclick = () => moveAct(Number(btn.dataset.dn), 1);
-    });
+    dashBody.querySelectorAll("[data-up]").forEach((btn) => (btn.onclick = () => moveAct(Number(btn.dataset.up), -1)));
+    dashBody.querySelectorAll("[data-dn]").forEach((btn) => (btn.onclick = () => moveAct(Number(btn.dataset.dn), 1)));
     dashBody.querySelectorAll("[data-del]").forEach((btn) => {
-      btn.onclick = () => {
-        TPStore.updateTrip(trip.id, (prev) => {
-          prev.days = prev.days.map((d) => d.dayNumber === activeDay ? { ...d, activities: d.activities.filter((a) => a.id !== btn.dataset.del) } : d);
-          return prev;
-        });
-        refreshTrip(); renderBanner(); renderBody();
-        TPCommon.showToast("Activity removed.");
+      btn.onclick = async () => {
+        trip.days = trip.days.map((d) =>
+          d.dayNumber === activeDay ? { ...d, activities: d.activities.filter((a) => a.id !== btn.dataset.del) } : d
+        );
+        await saveAndRefresh("Activity removed.");
       };
     });
     dashBody.querySelectorAll("[data-time-id]").forEach((inp) => {
-      inp.onchange = () => {
-        TPStore.updateTrip(trip.id, (prev) => {
-          prev.days = prev.days.map((d) => d.dayNumber === activeDay ? {
-            ...d,
-            activities: d.activities.map((a) => a.id === inp.dataset.timeId ? { ...a, startTime: inp.value, endTime: TPStore.minToTime(TPStore.timeToMin(inp.value) + a.durationMinutes) } : a),
-          } : d);
-          return prev;
-        });
-        refreshTrip(); renderBanner(); renderBody();
+      inp.onchange = async () => {
+        trip.days = trip.days.map((d) =>
+          d.dayNumber === activeDay
+            ? {
+                ...d,
+                activities: d.activities.map((a) =>
+                  a.id === inp.dataset.timeId
+                    ? { ...a, startTime: inp.value, endTime: TPStore.minToTime(TPStore.timeToMin(inp.value) + a.durationMinutes) }
+                    : a
+                ),
+              }
+            : d
+        );
+        await saveAndRefresh();
       };
     });
-    document.getElementById("reflowBtn").onclick = () => {
-      TPStore.updateTrip(trip.id, (prev) => {
-        prev.days = prev.days.map((d) => d.dayNumber === activeDay ? TPStore.reflowDay(d) : d);
-        return prev;
-      });
-      refreshTrip(); renderBanner(); renderBody();
-      TPCommon.showToast(`Day ${activeDay} timeline smoothed!`);
+    document.getElementById("reflowBtn").onclick = async () => {
+      trip.days = trip.days.map((d) => (d.dayNumber === activeDay ? TPStore.reflowDay(d) : d));
+      await saveAndRefresh(`Day ${activeDay} timeline smoothed!`);
     };
     document.getElementById("surpriseBtn").onclick = () => {
       const pool = trip.backupActivities || [];
@@ -304,33 +298,30 @@ function renderBody() {
         </div>
       </div>
     `;
-    document.getElementById("budCapInput").onchange = (e) => {
-      TPStore.updateTrip(trip.id, (prev) => ({ ...prev, budget: Math.max(2000, Number(e.target.value) || 0) }));
-      refreshTrip(); renderBanner(); renderBody();
+    document.getElementById("budCapInput").onchange = async (e) => {
+      trip.budget = Math.max(2000, Number(e.target.value) || 0);
+      await saveAndRefresh("Budget cap updated!");
     };
     dashBody.querySelectorAll("[data-cat]").forEach((inp) => {
-      inp.onchange = () => {
-        TPStore.updateTrip(trip.id, (prev) => ({
-          ...prev,
-          budgetAllocations: { ...prev.budgetAllocations, [inp.dataset.cat]: Math.max(0, Number(inp.value) || 0) },
-        }));
-        refreshTrip(); renderBanner(); renderBody();
+      inp.onchange = async () => {
+        trip.budgetAllocations = { ...trip.budgetAllocations, [inp.dataset.cat]: Math.max(0, Number(inp.value) || 0) };
+        await saveAndRefresh();
       };
     });
   } else if (activeTab === "backups") {
     dashBody.innerHTML = `
       <div class="grid grid-3">
-        ${trip.backupActivities
+        ${(trip.backupActivities || [])
           .map(
             (bk) => `
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
             <div>
               <div class="flex-between">
-                <h3 style="font-size:1.1rem">${bk.name}</h3>
+                <h3 style="font-size:1.1rem">${TPCommon.escapeHtml(bk.name)}</h3>
                 <span class="badge" style="background:rgba(169,217,193,0.5)">${bk.indoor ? "☔ Indoor" : "Outdoor"}</span>
               </div>
-              <p class="text-xs muted font-bold mt-1">${bk.area} · ${bk.durationMinutes}m · ${TPCommon.formatINR(bk.costPerPerson * trip.travellers)}</p>
-              <p class="text-sm muted mt-2">${bk.description}</p>
+              <p class="text-xs muted font-bold mt-1">${TPCommon.escapeHtml(bk.area)} · ${bk.durationMinutes}m · ${TPCommon.formatINR(bk.costPerPerson * (trip.travellers || 1))}</p>
+              <p class="text-sm muted mt-2">${TPCommon.escapeHtml(bk.description)}</p>
             </div>
             <button class="btn btn-secondary btn-sm mt-4" data-addbk="${bk.id}">+ Add to Day ${activeDay || 1}</button>
           </div>`
@@ -342,7 +333,7 @@ function renderBody() {
       btn.onclick = () => addBackup(btn.dataset.addbk);
     });
   } else if (activeTab === "info") {
-    const packed = trip.packingList.filter((i) => i.packed).length;
+    const packed = (trip.packingList || []).filter((i) => i.packed).length;
     dashBody.innerHTML = `
       <div class="grid dash-layout" style="grid-template-columns:1.3fr 1fr;align-items:start">
         <div style="display:grid;gap:18px">
@@ -356,10 +347,10 @@ function renderBody() {
                 .map(
                   (w) => `
                 <div class="card-warm" style="padding:12px;text-align:center">
-                  <div class="text-xs font-bold muted">${w.date.slice(5)}</div>
+                  <div class="text-xs font-bold muted">${TPCommon.escapeHtml(String(w.date).slice(5))}</div>
                   <div style="font-size:1.8rem;margin:4px 0">${w.icon}</div>
                   <strong>${w.tempMax}°/${w.tempMin}°</strong>
-                  <div class="text-xs muted">${w.condition}</div>
+                  <div class="text-xs muted">${TPCommon.escapeHtml(w.condition)}</div>
                   <div class="text-xs font-bold" style="color:#3B9BC2">💧 ${w.rainChance}%</div>
                 </div>`
                 )
@@ -370,7 +361,7 @@ function renderBody() {
           <div class="card">
             <h3 style="margin-bottom:10px">📓 Trip Memory Journal</h3>
             <div style="display:grid;gap:8px">
-              ${trip.memories.map((m) => `<div class="card-warm" style="padding:12px"><strong>${m.moodEmoji} ${m.title}</strong><p class="text-xs muted mt-1">${m.content}</p></div>`).join("") || `<p class="text-xs muted">No memories saved yet.</p>`}
+              ${(trip.memories || []).map((m) => `<div class="card-warm" style="padding:12px"><strong>${m.moodEmoji} ${TPCommon.escapeHtml(m.title)}</strong><p class="text-xs muted mt-1">${TPCommon.escapeHtml(m.content)}</p></div>`).join("") || `<p class="text-xs muted">No memories saved yet.</p>`}
             </div>
             <form id="memForm" class="flex gap-2 mt-3" style="flex-wrap:wrap">
               <input id="memTitle" class="input" style="flex:1;min-width:140px" placeholder="Memory title" />
@@ -383,16 +374,16 @@ function renderBody() {
         <div class="card">
           <div class="flex-between" style="margin-bottom:10px">
             <h3>🧳 Packing Checklist</h3>
-            <span class="text-xs font-bold" style="color:#4FA87E">${packed}/${trip.packingList.length} packed</span>
+            <span class="text-xs font-bold" style="color:#4FA87E">${packed}/${(trip.packingList || []).length} packed</span>
           </div>
           <div style="display:grid;gap:8px">
-            ${trip.packingList
+            ${(trip.packingList || [])
               .map(
                 (p) => `
               <label class="card-warm" style="padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer">
                 <input type="checkbox" ${p.packed ? "checked" : ""} data-pk="${p.id}" />
-                <span class="text-sm font-bold" style="flex:1;${p.packed ? "text-decoration:line-through;opacity:0.55" : ""}">${p.label}</span>
-                <span class="text-xs muted">${p.category}</span>
+                <span class="text-sm font-bold" style="flex:1;${p.packed ? "text-decoration:line-through;opacity:0.55" : ""}">${TPCommon.escapeHtml(p.label)}</span>
+                <span class="text-xs muted">${TPCommon.escapeHtml(p.category)}</span>
               </label>`
               )
               .join("")}
@@ -406,97 +397,68 @@ function renderBody() {
     `;
 
     dashBody.querySelectorAll("[data-pk]").forEach((chk) => {
-      chk.onchange = () => {
-        TPStore.updateTrip(trip.id, (prev) => ({
-          ...prev,
-          packingList: prev.packingList.map((i) => (i.id === chk.dataset.pk ? { ...i, packed: !i.packed } : i)),
-        }));
-        refreshTrip(); renderBody();
+      chk.onchange = async () => {
+        trip.packingList = trip.packingList.map((i) => (i.id === chk.dataset.pk ? { ...i, packed: !i.packed } : i));
+        await saveAndRefresh();
       };
     });
-    document.getElementById("packForm").onsubmit = (e) => {
+    document.getElementById("packForm").onsubmit = async (e) => {
       e.preventDefault();
       const val = document.getElementById("packInp").value.trim();
       if (!val) return;
-      TPStore.updateTrip(trip.id, (prev) => ({
-        ...prev,
-        packingList: [...prev.packingList, { id: `pk-${Date.now()}`, label: val, category: "Essentials", packed: false }],
-      }));
-      refreshTrip(); renderBody();
+      trip.packingList = [...(trip.packingList || []), { id: `pk-${Date.now()}`, label: val, category: "Essentials", packed: false }];
+      await saveAndRefresh();
     };
-    document.getElementById("memForm").onsubmit = (e) => {
+    document.getElementById("memForm").onsubmit = async (e) => {
       e.preventDefault();
       const title = document.getElementById("memTitle").value.trim();
       const content = document.getElementById("memBody").value.trim();
       if (!title) return;
-      TPStore.updateTrip(trip.id, (prev) => ({
-        ...prev,
-        memories: [{ id: `mem-${Date.now()}`, date: new Date().toISOString().slice(0, 10), title, content, moodEmoji: "✨" }, ...prev.memories],
-      }));
-      refreshTrip(); renderBody();
-      TPCommon.showToast("Saved trip memory!");
+      trip.memories = [{ id: `mem-${Date.now()}`, date: new Date().toISOString().slice(0, 10), title, content, moodEmoji: "✨" }, ...(trip.memories || [])];
+      await saveAndRefresh("Saved trip memory!");
     };
   }
 }
 
-function moveAct(idx, dir) {
-  TPStore.updateTrip(trip.id, (prev) => {
-    prev.days = prev.days.map((d) => {
-      if (d.dayNumber !== activeDay) return d;
-      const arr = [...d.activities];
-      const t = idx + dir;
-      if (t < 0 || t >= arr.length) return d;
-      [arr[idx], arr[t]] = [arr[t], arr[idx]];
-      return TPStore.reflowDay({ ...d, activities: arr });
-    });
-    return prev;
+async function moveAct(idx, dir) {
+  trip.days = trip.days.map((d) => {
+    if (d.dayNumber !== activeDay) return d;
+    const arr = [...d.activities];
+    const t = idx + dir;
+    if (t < 0 || t >= arr.length) return d;
+    [arr[idx], arr[t]] = [arr[t], arr[idx]];
+    return TPStore.reflowDay({ ...d, activities: arr });
   });
-  refreshTrip(); renderBanner(); renderBody();
-  TPCommon.showToast("Rescheduled & refreshed travel times!");
+  await saveAndRefresh("Rescheduled & refreshed travel times!");
 }
 
-function addBackup(bkId) {
-  const bk = trip.backupActivities.find((x) => x.id === bkId);
+async function addBackup(bkId) {
+  const bk = (trip.backupActivities || []).find((x) => x.id === bkId);
   if (!bk) return;
   const targetDayNum = activeDay || 1;
-  TPStore.updateTrip(trip.id, (prev) => {
-    prev.days = prev.days.map((d) =>
-      d.dayNumber === targetDayNum
-        ? TPStore.reflowDay({
-            ...d,
-            activities: [
-              ...d.activities,
-              {
-                id: `act-${Date.now()}`,
-                name: bk.name,
-                startTime: "16:00",
-                endTime: "17:15",
-                location: bk.area,
-                area: bk.area,
-                category: bk.category,
-                durationMinutes: bk.durationMinutes,
-                cost: bk.costPerPerson * (prev.travellers || 2),
-                travelTimeFromPrev: 15,
-                lat: bk.lat,
-                lng: bk.lng,
-                indoor: bk.indoor,
-                description: bk.description,
-                status: "scheduled",
-              },
-            ],
-          })
-        : d
-    );
-    return prev;
-  });
+  trip.days = trip.days.map((d) =>
+    d.dayNumber === targetDayNum
+      ? TPStore.reflowDay({
+          ...d,
+          activities: [
+            ...d.activities,
+            {
+              id: `act-${Date.now()}`, name: bk.name, startTime: "16:00", endTime: "17:15", location: bk.area,
+              area: bk.area, category: bk.category, durationMinutes: bk.durationMinutes,
+              cost: bk.costPerPerson * (trip.travellers || 2), travelTimeFromPrev: 15, lat: bk.lat, lng: bk.lng,
+              indoor: bk.indoor, description: bk.description, status: "scheduled",
+            },
+          ],
+        })
+      : d
+  );
   activeTab = "itinerary";
-  refreshTrip(); renderBanner(); renderTabs(); renderBody();
-  TPCommon.showToast(`Added "${bk.name}" to Day ${targetDayNum}!`);
+  await saveAndRefresh(`Added "${bk.name}" to Day ${targetDayNum}!`);
 }
 
 document.getElementById("closeAddAct").onclick = () => addModal.classList.remove("open");
 addModal.onclick = (e) => { if (e.target === addModal) addModal.classList.remove("open"); };
-document.getElementById("addActForm").onsubmit = (e) => {
+document.getElementById("addActForm").onsubmit = async (e) => {
   e.preventDefault();
   const start = document.getElementById("actTime").value || "15:00";
   const dur = Number(document.getElementById("actDuration").value || 60);
@@ -517,21 +479,53 @@ document.getElementById("addActForm").onsubmit = (e) => {
     lng: trip.lng + (Math.random() - 0.5) * 0.02,
     status: "scheduled",
   };
-  TPStore.updateTrip(trip.id, (prev) => {
-    prev.days = prev.days.map((d) => (d.dayNumber === activeDay ? { ...d, activities: [...d.activities, newAct] } : d));
-    return prev;
-  });
+  trip.days = trip.days.map((d) => (d.dayNumber === activeDay ? { ...d, activities: [...d.activities, newAct] } : d));
   addModal.classList.remove("open");
   e.target.reset();
-  refreshTrip(); renderBanner(); renderBody();
-  TPCommon.showToast(`Added "${newAct.name}"!`);
+  await saveAndRefresh(`Added "${newAct.name}"!`);
 };
 
-TPApi.fetchWeather(trip.lat, trip.lng).then((res) => {
-  weatherData = res;
-  if (activeTab === "info") renderBody();
-});
+(async () => {
+  dashBody.innerHTML = `<div class="card" style="text-align:center;padding:42px">Loading your trip dashboard...</div>`;
+  try {
+    const user = await TPApi.requireAuth("Please sign in to view your trip dashboard.");
+    if (!user) return;
+    TPCommon.renderNavbar("trips");
 
-renderBanner();
-renderTabs();
-renderBody();
+    if (tripIdParam) {
+      try {
+        trip = await TPApi.getTrip(tripIdParam);
+      } catch (err) {
+        if (err.status === 404) {
+          dashBody.innerHTML = `
+            <div class="card" style="text-align:center;padding:48px">
+              <p style="font-size:2.4rem">🔒</p>
+              <h2 class="mt-2">Trip not found in your account</h2>
+              <p class="muted text-sm mt-1">This trip either belongs to a different account or was removed.</p>
+              <a href="trips.html" class="btn btn-primary btn-sm mt-4">Go to My Trips</a>
+            </div>`;
+          return;
+        }
+        throw err;
+      }
+    } else {
+      const list = await TPApi.listTrips();
+      trip = list[0];
+      if (!trip) {
+        window.location.href = "trips.html";
+        return;
+      }
+    }
+
+    TPApi.fetchWeather(trip.lat, trip.lng).then((res) => {
+      weatherData = res;
+      if (activeTab === "info") renderBody();
+    });
+
+    renderBanner();
+    renderTabs();
+    renderBody();
+  } catch (err) {
+    TPCommon.renderBackendError(dashBody, err);
+  }
+})();

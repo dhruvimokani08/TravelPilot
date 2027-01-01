@@ -1,120 +1,182 @@
-// Connects to the Node.js Express backend when running, with safe local JS fallback
+// Real Python Flask Backend API Client with Bearer Auth & Per-User SQLite Persistence
 (function () {
-  const BASE = window.location.protocol === "file:" ? "http://localhost:3000" : "";
+  const BASE =
+    window.location.protocol === "file:" || window.location.port !== "3000"
+      ? "http://localhost:3000"
+      : "";
 
-  async function postJSON(path, body) {
-    const res = await fetch(`${BASE}${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
+  async function request(method, path, body, auth = true) {
+    const headers = { "Content-Type": "application/json" };
+    if (auth) {
+      const token = TPStore.getToken();
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    let res;
+    try {
+      res = await fetch(`${BASE}${path}`, {
+        method,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+      });
+    } catch {
+      throw new Error(
+        "Cannot reach the TravelPilot Python backend. Please start it with: cd backend && python app.py (then open http://localhost:3000)."
+      );
+    }
+
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {}
+
+    if (res.status === 401 && data.authRequired) {
+      TPStore.setSession(null, null);
+    }
+
+    if (!res.ok) {
+      const err = new Error(data.error || `Request failed (HTTP ${res.status})`);
+      err.status = res.status;
+      err.authRequired = Boolean(data.authRequired);
+      throw err;
+    }
+
+    return data;
+  }
+
+  async function verifySession() {
+    const token = TPStore.getToken();
+    if (!token) {
+      TPStore.setSession(null, null);
+      return null;
+    }
+    try {
+      const data = await request("GET", "/api/auth/me");
+      TPStore.setSession(data.user, token);
+      return data.user;
+    } catch (err) {
+      if (err.status === 401) {
+        TPStore.setSession(null, null);
+        return null;
+      }
+      throw err;
+    }
+  }
+
+  async function requireAuth(reason) {
+    try {
+      const user = await verifySession();
+      if (!user) {
+        TPStore.redirectToLogin(reason || "Please sign in or log in first to continue.");
+        return null;
+      }
+      return user;
+    } catch (err) {
+      // Backend unreachable — let caller show friendly message
+      throw err;
+    }
+  }
+
+  async function signup(name, email, password, homeCity) {
+    const data = await request("POST", "/api/auth/signup", { name, email, password, homeCity }, false);
+    TPStore.setSession(data.user, data.token);
+    return data.user;
+  }
+
+  async function login(email, password) {
+    const data = await request("POST", "/api/auth/login", { email, password }, false);
+    TPStore.setSession(data.user, data.token);
+    return data.user;
+  }
+
+  async function logout() {
+    try {
+      await request("POST", "/api/auth/logout", {});
+    } catch {}
+    TPStore.setSession(null, null);
+  }
+
+  async function listTrips() {
+    const data = await request("GET", "/api/trips");
+    return data.trips || [];
+  }
+
+  async function getTrip(id) {
+    const data = await request("GET", `/api/trips/${encodeURIComponent(id)}`);
+    return data.trip;
+  }
+
+  async function updateTrip(trip) {
+    const data = await request("PUT", `/api/trips/${encodeURIComponent(trip.id)}`, { trip });
+    return data.trip;
+  }
+
+  async function deleteTrip(id) {
+    await request("DELETE", `/api/trips/${encodeURIComponent(id)}`);
+  }
+
+  async function seedDemoTrip() {
+    const data = await request("POST", "/api/trips/seed-demo", {});
+    return data.trip;
+  }
+
+  async function getChat(tripId) {
+    const data = await request("GET", `/api/trips/${encodeURIComponent(tripId)}/chat`);
+    return data.messages || [];
+  }
+
+  async function saveChat(tripId, messages) {
+    await request("PUT", `/api/trips/${encodeURIComponent(tripId)}/chat`, { messages });
   }
 
   async function generateTrip(formInput) {
-    try {
-      const data = await postJSON("/api/itinerary/generate", formInput);
-      if (data.trip) return data.trip;
-    } catch {}
-    // Local browser fallback
-    const days = Math.max(
-      1,
-      Math.min(7, Math.round((new Date(formInput.endDate) - new Date(formInput.startDate)) / 86400000) + 1)
-    );
-    return TPStore.buildSeedTrip(
-      formInput.destinationId,
-      `trip-${Date.now()}`,
-      `${(TPStore.DESTINATIONS.find((d) => d.id === formInput.destinationId)?.name || formInput.customDestination || "Custom")} ${days}-Day Escape`,
-      14,
-      14 + days - 1,
-      formInput.travellers,
-      formInput.budget,
-      "upcoming"
-    );
+    const data = await request("POST", "/api/itinerary/generate", formInput);
+    return data.trip;
   }
 
   async function resolveDisruption(trip, scenario) {
-    try {
-      const data = await postJSON("/api/disruptions/resolve", { trip, scenario });
-      if (data.proposal) return data.proposal;
-    } catch {}
-    // Local browser fallback
-    const cloned = JSON.parse(JSON.stringify(trip.days));
-    const day = cloned.find((d) => d.dayNumber === Number(scenario.dayNumber)) || cloned[0];
-    const backup = (trip.backupActivities || [])[0] || {
-      name: "Local Indoor Museum", area: "Old Town", category: "culture", durationMinutes: 75, costPerPerson: 300, lat: trip.lat, lng: trip.lng, indoor: true, description: "Sheltered cultural alternative.",
-    };
-    const orig = day.activities[0];
-    const newCost = backup.costPerPerson * (trip.travellers || 2);
-    const replacements = [];
-    if (orig) {
-      day.activities[0] = {
-        ...orig, name: backup.name, location: backup.area, area: backup.area, durationMinutes: backup.durationMinutes,
-        cost: newCost, indoor: true, description: backup.description, status: "replaced", replacedFrom: orig.name,
-      };
-      replacements.push({
-        originalName: orig.name, originalTime: `${orig.startTime}–${orig.endTime}`, originalCost: orig.cost,
-        reason: scenario.type === "heavy-rain" ? "Heavy rain alert" : "Attraction unavailable",
-        replacementName: backup.name, replacementTime: `${orig.startTime}–${orig.endTime}`, replacementCost: newCost,
-        travelTimeImpact: "Indoor-safe swap",
-      });
-    }
-    return {
-      id: `prop-${Date.now()}`,
-      type: scenario.type,
-      title: `Recovery Plan for Day ${day.dayNumber}`,
-      summary: `Swapped "${orig?.name || "stop"}" with "${backup.name}".`,
-      assistantMessage: `No worries! I checked your schedule and swapped in ${backup.name} so your Day ${day.dayNumber} stays smooth.`,
-      replacements,
-      budgetDelta: orig ? newCost - orig.cost : 0,
-      revisedDays: cloned,
-      engine: "local",
-    };
+    const data = await request("POST", "/api/disruptions/resolve", { trip, scenario });
+    return data.proposal;
   }
 
   async function chatPilotBuddy(trip, message) {
-    try {
-      const data = await postJSON("/api/pilot-buddy/chat", { trip, message });
-      if (data.reply) return data.reply;
-    } catch {}
-    const q = String(message).toLowerCase();
-    const budget = TPStore.calculateBudget(trip);
-    const backup = (trip.backupActivities || [])[0];
-    let content = `I'm tracking ${trip.title} (${TPCommon.formatINR(budget.remaining)} remaining). Ask about tomorrow's stops, rain backups, or your budget!`;
-    const toolsUsed = ["get_trip_context"];
-    const actions = [];
-    if (q.includes("rain")) {
-      toolsUsed.push("check_indoor_alternatives");
-      content = `I checked your schedule! If rain arrives, tap below to swap outdoor stops for indoor backups.`;
-      actions.push({ id: `a-${Date.now()}`, toolName: "swap_for_rain", label: "Make Day 1 rain-safe", payload: { dayNumber: 1 } });
-    } else if (q.includes("budget")) {
-      toolsUsed.push("calculate_budget_summary");
-      content = `Your ${trip.destinationName} budget is ${TPCommon.formatINR(budget.totalSpent)} / ${TPCommon.formatINR(budget.totalBudget)} (${TPCommon.formatINR(budget.remaining)} remaining).`;
-      actions.push({ id: `a-${Date.now()}`, toolName: "update_budget", label: "Trim budget cap 15%", payload: { newBudget: Math.round(trip.budget * 0.85) } });
-    } else if (q.includes("add") && backup) {
-      content = `How about adding ${backup.name} to Day 1?`;
-      actions.push({ id: `a-${Date.now()}`, toolName: "add_activity", label: `Add "${backup.name}"`, payload: { dayNumber: 1, attractionId: backup.id } });
-    }
-    return { id: `m-${Date.now()}`, role: "assistant", content, toolsUsed, actions, engine: "local" };
+    const data = await request("POST", "/api/pilot-buddy/chat", { trip, message });
+    return data.reply;
   }
 
   async function fetchWeather(lat, lng) {
     try {
-      const r = await fetch(`${BASE}/api/weather?lat=${lat}&lng=${lng}`);
-      if (r.ok) return r.json();
-    } catch {}
-    return {
-      source: "fallback",
-      days: [
-        { date: "Day 1", tempMax: 29, tempMin: 18, condition: "Sunny", icon: "☀️", rainChance: 10 },
-        { date: "Day 2", tempMax: 28, tempMin: 17, condition: "Partly cloudy", icon: "⛅", rainChance: 20 },
-        { date: "Day 3", tempMax: 26, tempMin: 18, condition: "Light showers", icon: "🌦️", rainChance: 55 },
-        { date: "Day 4", tempMax: 29, tempMin: 18, condition: "Sunny", icon: "☀️", rainChance: 5 },
-        { date: "Day 5", tempMax: 30, tempMin: 19, condition: "Clear sky", icon: "☀️", rainChance: 5 },
-      ],
-    };
+      return await request("GET", `/api/weather?lat=${lat}&lng=${lng}`, undefined, false);
+    } catch {
+      return {
+        source: "fallback",
+        days: [
+          { date: "Day 1", tempMax: 29, tempMin: 18, condition: "Sunny", icon: "☀️", rainChance: 10 },
+          { date: "Day 2", tempMax: 28, tempMin: 17, condition: "Partly cloudy", icon: "⛅", rainChance: 20 },
+          { date: "Day 3", tempMax: 26, tempMin: 18, condition: "Light showers", icon: "🌦️", rainChance: 55 },
+          { date: "Day 4", tempMax: 29, tempMin: 18, condition: "Sunny", icon: "☀️", rainChance: 5 },
+          { date: "Day 5", tempMax: 30, tempMin: 19, condition: "Clear sky", icon: "☀️", rainChance: 5 },
+        ],
+      };
+    }
   }
 
-  window.TPApi = { generateTrip, resolveDisruption, chatPilotBuddy, fetchWeather };
+  window.TPApi = {
+    verifySession,
+    requireAuth,
+    signup,
+    login,
+    logout,
+    listTrips,
+    getTrip,
+    updateTrip,
+    deleteTrip,
+    seedDemoTrip,
+    getChat,
+    saveChat,
+    generateTrip,
+    resolveDisruption,
+    chatPilotBuddy,
+    fetchWeather,
+  };
 })();

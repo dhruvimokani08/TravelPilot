@@ -3,6 +3,12 @@
 __pycache__/
 *.pyc
 
+# Local SQLite database (user accounts & trips)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
 # environment variables
 .env
 .env.*

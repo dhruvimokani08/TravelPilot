@@ -29,11 +29,7 @@ function renderChips() {
     (c) => `<button class="chip ${state.category === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
   ).join("");
   categoryChips.querySelectorAll("[data-cat]").forEach((btn) => {
-    btn.onclick = () => {
-      state.category = btn.dataset.cat;
-      renderChips();
-      renderGrid();
-    };
+    btn.onclick = () => { state.category = btn.dataset.cat; renderChips(); renderGrid(); };
   });
 
   moodChips.innerHTML =
@@ -43,11 +39,7 @@ function renderChips() {
       (m) => `<button class="chip ${state.mood === m.id ? "active" : ""}" data-mood="${m.id}">${m.emoji} ${m.label}</button>`
     ).join("");
   moodChips.querySelectorAll("[data-mood]").forEach((btn) => {
-    btn.onclick = () => {
-      state.mood = btn.dataset.mood;
-      renderChips();
-      renderGrid();
-    };
+    btn.onclick = () => { state.mood = btn.dataset.mood; renderChips(); renderGrid(); };
   });
 }
 
@@ -106,8 +98,7 @@ function openModal(id) {
                 <span class="text-xs font-bold muted">${a.durationMinutes}m · ${a.costPerPerson ? TPCommon.formatINR(a.costPerPerson) : "Free"}</span>
                 <button class="btn btn-sky btn-sm" style="padding:4px 10px;font-size:0.7rem" data-add-idx="${i}">+ Add to Trip</button>
               </div>
-            </div>
-          `
+            </div>`
             )
             .join("")}
         </div>
@@ -120,13 +111,19 @@ function openModal(id) {
   `;
 
   modalContent.querySelectorAll("[data-add-idx]").forEach((btn) => {
-    btn.onclick = () => {
-      const att = d.attractions[Number(btn.dataset.addIdx)];
-      const trips = TPStore.getTrips();
-      const target = trips.find((t) => t.destinationId === d.id) || trips[0];
-      if (!target) return;
-      TPStore.updateTrip(target.id, (prev) => {
-        prev.days[0].activities.push({
+    btn.onclick = async () => {
+      const user = await TPApi.requireAuth("Please sign in to add attractions to your trip.");
+      if (!user) return;
+      try {
+        const trips = await TPApi.listTrips();
+        const target = trips.find((t) => t.destinationId === d.id && t.status !== "completed") || trips[0];
+        if (!target) {
+          TPCommon.showToast("Create a trip first to add stops!");
+          window.location.href = `create.html?destination=${d.id}`;
+          return;
+        }
+        const att = d.attractions[Number(btn.dataset.addIdx)];
+        target.days[0].activities.push({
           id: `act-${Date.now()}`,
           name: att.name,
           startTime: "16:00",
@@ -135,7 +132,7 @@ function openModal(id) {
           area: att.area,
           category: att.category,
           durationMinutes: att.durationMinutes,
-          cost: att.costPerPerson * (prev.travellers || 2),
+          cost: att.costPerPerson * (target.travellers || 2),
           travelTimeFromPrev: 15,
           lat: att.lat,
           lng: att.lng,
@@ -143,23 +140,20 @@ function openModal(id) {
           description: att.description,
           status: "scheduled",
         });
-        return prev;
-      });
-      TPCommon.showToast(`Added "${att.name}" to ${target.title}!`);
+        await TPApi.updateTrip(target);
+        TPCommon.showToast(`Added "${att.name}" to ${target.title}!`);
+      } catch (err) {
+        TPCommon.showToast(err.message || "Could not add stop.");
+      }
     };
   });
 
   modal.classList.add("open");
 }
 
-searchInput.oninput = (e) => {
-  state.query = e.target.value;
-  renderGrid();
-};
+searchInput.oninput = (e) => { state.query = e.target.value; renderGrid(); };
 document.getElementById("modalClose").onclick = () => modal.classList.remove("open");
-modal.onclick = (e) => {
-  if (e.target === modal) modal.classList.remove("open");
-};
+modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
 
 renderChips();
 renderGrid();
